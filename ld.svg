@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 112" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <title>DuongYuyan</title>
+  <!-- Crescent -->
+  <path fill="#ffdb91" d="M63 6C38 13 29 45 46 65C63 86 96 83 108 57C105 82 81 102 52 98C24 95 6 71 10 45C14 21 36 3 63 6Z"/>
+  <path fill="#efa478" d="M17 28C3 72 53 112 94 82C83 94 68 100 52 98C24 95 6 71 10 45Q12 35 17 28Z"/>
+  <path fill="#fff2c8" d="M60 7C30 15 24 54 44 70C66 89 97 82 107 59C92 84 61 83 46 65C29 45 38 13 60 7Z"/>
+  <path fill="#fff9dc" d="M17 52C16 33 30 15 49 11C32 18 22 31 17 52Z"/>
+  <path stroke="#583e49" stroke-width="2.7" d="M63 6C38 13 29 45 46 65C63 86 96 83 108 57C105 82 81 102 52 98C24 95 6 71 10 45C14 21 36 3 63 6Z"/>
+  <!-- Scarf in the breeze -->
+  <path fill="#ee90a1" stroke="#9b5066" stroke-width="1.25" d="M62 45C49 42 45 29 25 38C42 35 42 49 62 49Z"/>
+  <path fill="#ffc2c8" d="M28 37C45 31 50 42 59 45C46 42 44 33 28 37Z"/>
+  <!-- Ink cat -->
+  <g transform="rotate(-7 71 39)">
+  <path fill="#303e63" stroke="#28304e" stroke-width="1.9" d="M62 48Q55 44 54 38L51 39Q54 36 54 33Q52 21 55 15Q61 17 67 23L70 22L68 20Q71 20.4 73 22.5L76 23Q82 17 87 15Q90 22 88 32Q88 35 91 37L88 36Q88 43 79 47Q69 51 62 48Z"/>
+  <path fill="#6476a1" d="M56 17Q54 23 56 30Q56 23 58 19L66 23Q61 18 56 17ZM76 24Q82 19 86 17L87 24L85 20Z"/>
+  <path fill="#8091b7" d="M63 25Q71 20 80 26Q72 23 63 25Z"/>
+  </g>
+  <path fill="#303e63" stroke="#28304e" stroke-width="1.9" d="M63 47C62 57 52 58 52 71Q68 82 88 77C93 65 82 59 80 46Z"/>
+  <path fill="#8191b0" d="M55 70Q54 64 64 55Q56 64 55 70Z"/>
+  <path fill="#232f50" d="M78 51C80 63 82 75 61 75Q72 81 88 77C91 66 83 60 78 51Z"/>
+  <!-- Curl over the lower horn -->
+  <path stroke="#28304e" stroke-width="1.9" fill="#303e63" d="M76 73C81 80 78 98 94 98C100 98 105 95 105 92Q105 90 102 89C99 87 101 84 105 84C117 83 116 98 105 103C95 108 80 106 76 96C72 87 77 82 67 78"/>
+  <path fill="#303e63" d="M68 74C72 74 75 71 77 66Q76 70 78 75C78 79 72 77 68 74Z"/>
+  <path fill="#7083ae" d="M102 86C115 83 113 98 100 101Q112 96 109 89Q108 86 102 86Z"/>
+  <!-- Pink ribbon -->
+  <path fill="#f6a1b2" stroke="#9b5066" stroke-width="1.25" d="M62 46C51 42 41 57 23 49L27 56C44 62 53 48 63 50Z"/>
+  <path fill="#ffcccd" d="M26 51C44 57 48 44 60 46C51 46 42 59 28 54Z"/>
+  <path fill="#f6a1b2" stroke="#9b5066" stroke-width="1.3" d="M60 44Q70 48 81 43L83 49Q72 55 60 50Z"/>
+  <path fill="#ffcecf" d="M62 45Q70 48 81 44Q74 50 62 47Z"/>
+  <path fill="#ffb3bf" stroke="#99536b" stroke-width="1.1" d="M63 46C60 41 55 45 57 49C58 54 64 52 63 46Z"/>
+</svg>
