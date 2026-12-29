@@ -1,6 +1,6 @@
 'use strict';
 // Increment on release. Only retire DuongYuyan's previous versions after a full install.
-const CACHE_NAME = 'duongyuyan-v4';
+const CACHE_NAME = 'duongyuyan-v4.1';
 const CORE = [
   './index.html',
   './manifest.json',
@@ -9,6 +9,8 @@ const CORE = [
   './lune-tab.svg?v=37d55ff0d4',
   './moon.webp?v=854c39d113',
   './mobile.webp?v=47bf4fbf99',
+  './trung-thu-bia.avif?v=7fb00578b8',
+  './trung-thu-bia.webp?v=15f66b5d3d',
   './inter-latin-ext-wght-normal.woff2?v=1e7cf63ff6',
   './inter-vietnamese-wght-normal.woff2?v=30f0e4a158',
   './inter-latin-wght-normal.woff2?v=547e20084d',
@@ -22,17 +24,21 @@ const CORE = [
   './cormorant-garamond-vietnamese-wght-italic.woff2?v=62760798f3',
   './cormorant-garamond-latin-wght-italic.woff2?v=fabf122f73',
   './trio.webp?v=dda6a501b7',
+  './culture.webp?v=3d55765c6d',
   './trung-thu.webp?v=1a4a3309d5',
-  './noto-sans-sc-lesson.woff2?v=a426705b1a',
-  './noto-serif-sc-lesson.woff2?v=76ea5702f9',
+  './noto-sans-sc-lesson.woff2?v=76bfe692ab',
+  './noto-serif-sc-lesson.woff2?v=1aed836cea',
   './noto-serif-sc-home.woff2?v=364e98eca5',
   './noto-serif-sc-ui.woff2?v=4fe8d9beeb',
-  './noto-serif-sc-reader.woff2?v=cc42e5266d',
+  './noto-serif-sc-reader.woff2?v=4bb076c03e',
   './noto-sans-sc-home.woff2?v=1d7b49de28',
   './noto-sans-sc-ui.woff2?v=22628161b3',
-  './noto-sans-sc-reader.woff2?v=edac4e9447',
+  './noto-sans-sc-reader.woff2?v=40edbe3d02',
   './trio-phone.webp?v=1588006818',
+  './covers.webp?v=6e099a5c22',
   './trung-thu.avif?v=dbfab18375',
+  './covers.avif?v=f3708baa54',
+  './culture.avif?v=da8aa6a25f',
   './ld.svg?v=e36d69a729',
   './trang.mp3?v=18d11c22b2',
   './thuyen.mp3?v=12a4159866',
@@ -49,32 +55,26 @@ const CORE = [
 // This list is regenerated with the exact hashed URLs and file sizes for Pages.
 const PACKS = {
   "stories": {
-    "./culture.webp?v=3d55765c6d": 236890,
     "./doi-dua.webp?v=c2904cc1b4": 453996,
     "./tam-bien.webp?v=1408ba7d0c": 465230,
     "./cua-b.webp?v=842fd565e8": 488512,
     "./truong-tho.webp?v=6733492db0": 471628,
     "./tach-tra.webp?v=ae865991e6": 490464,
-    "./trung-thu-bia.webp?v=15f66b5d3d": 115330,
     "./doi-dua-bia.webp?v=182fd2e3d9": 109116,
     "./tam-bien-bia.webp?v=6b09c01f04": 107180,
     "./cua-b-bia.webp?v=3df7cfd37b": 114130,
     "./truong-tho-bia.webp?v=dae31fa064": 134194,
     "./tach-tra-bia.webp?v=704c542876": 129072,
-    "./covers.webp?v=6e099a5c22": 200416,
     "./doi-dua.avif?v=f1149dda9c": 272533,
     "./tam-bien.avif?v=852eb418d0": 283823,
     "./cua-b.avif?v=56744f7db8": 294457,
     "./truong-tho.avif?v=cf68f11db3": 279745,
     "./tach-tra.avif?v=d998ac7ee9": 285698,
-    "./trung-thu-bia.avif?v=7fb00578b8": 62374,
     "./doi-dua-bia.avif?v=b61c143430": 62065,
     "./tam-bien-bia.avif?v=5d00fc9d1b": 65069,
     "./cua-b-bia.avif?v=e5ee0fb224": 67454,
     "./truong-tho-bia.avif?v=dd68184338": 70257,
     "./tach-tra-bia.avif?v=426545313c": 66200,
-    "./covers.avif?v=f3708baa54": 131111,
-    "./culture.avif?v=da8aa6a25f": 83288,
     "./trung-thu-1-an.mp3?v=ca7254dc76": 33328,
     "./trung-thu-2-me.mp3?v=b92b1d05c8": 38636,
     "./trung-thu-3-an.mp3?v=44a8bf2614": 43391,
@@ -127,7 +127,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const names = await caches.keys();
-    const old = names.filter(key => /^duongyuyan-v\d+$/.test(key) && key !== CACHE_NAME);
+    const old = names.filter(key => /^duongyuyan-v\d+(?:\.\d+)*$/.test(key) && key !== CACHE_NAME);
     await Promise.all(old.map(key => caches.delete(key)));
     if (names.includes(MEDIA_CACHE)) {
       const cache = await caches.open(MEDIA_CACHE);
@@ -142,6 +142,17 @@ async function entries(name) {
   const cache = await caches.open(name);
   return new Set((await cache.keys()).map(req => req.url));
 }
+
+// A mobile browser may reclaim just part of a cache while the app is closed.
+// Refill only the missing resources, without invalidating the rest of the lesson.
+async function repairCore() {
+  const cache = await caches.open(CACHE_NAME);
+  const saved = await entries(CACHE_NAME);
+  const missing = CORE.map(urlFor).filter(url => !saved.has(url.href));
+  if (missing.length) await cache.addAll(missing.map(url => new Request(url, {cache:'no-cache'})));
+  if (!saved.has(home.href)) await cache.put(home, await cache.match(start));
+}
+let repair;
 
 async function report(clients, failed) {
   const [shell, saved] = await Promise.all([entries(CACHE_NAME), entries(MEDIA_CACHE)]);
@@ -188,7 +199,7 @@ async function download(id) {
 
 self.addEventListener('message', event => {
   const {type, id} = event.data || {};
-  if (!event.source || (type !== 'offline-status' && type !== 'offline-save')) return;
+  if (!event.source || !['offline-status','offline-save','offline-repair'].includes(type)) return;
   event.waitUntil((async () => {
     let failed;
     if (type === 'offline-save') {
@@ -196,7 +207,11 @@ self.addEventListener('message', event => {
       if (!jobs.has(id)) jobs.set(id, download(id).finally(() => jobs.delete(id)));
       try { await jobs.get(id); } catch { failed = id; }
     }
-    const clients = type === 'offline-save' ? await self.clients.matchAll() : [event.source];
+    if (type === 'offline-repair') {
+      repair ??= repairCore().finally(() => { repair = null; });
+      await repair;
+    }
+    const clients = type === 'offline-status' ? [event.source] : await self.clients.matchAll();
     await report(clients, failed);
   })().catch(() => event.source.postMessage({type:'offline-error', id})));
 });
