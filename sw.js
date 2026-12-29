@@ -1,6 +1,6 @@
 'use strict';
 // Increment on release. Only retire DuongYuyan's previous versions after a full install.
-const CACHE_NAME = 'duongyuyan-v3';
+const CACHE_NAME = 'duongyuyan-v4';
 const CORE = [
   './index.html',
   './manifest.json',
@@ -34,21 +34,91 @@ const CORE = [
   './trio-phone.webp?v=1588006818',
   './trung-thu.avif?v=dbfab18375',
   './ld.svg?v=e36d69a729',
-  './hsk.json?v=cf64c13271'
+  './trang.mp3?v=18d11c22b2',
+  './thuyen.mp3?v=12a4159866',
+  './hoa.mp3?v=b9af7c6318',
+  './meo-zh.mp3?v=439f7b826b',
+  './tra-zh.mp3?v=170cac2521',
+  './hsk.json?v=cf64c13271',
+  './oanh-1.mp3?v=c94ea3641f',
+  './oanh-2.mp3?v=bddc95bdbd',
+  './oanh-3.mp3?v=42459e1917',
+  './oanh-4.mp3?v=1145ff065b',
+  './oanh-5.mp3?v=f65a0c06f3'
 ];
+// This list is regenerated with the exact hashed URLs and file sizes for Pages.
+const PACKS = {
+  "stories": {
+    "./culture.webp?v=3d55765c6d": 236890,
+    "./doi-dua.webp?v=c2904cc1b4": 453996,
+    "./tam-bien.webp?v=1408ba7d0c": 465230,
+    "./cua-b.webp?v=842fd565e8": 488512,
+    "./truong-tho.webp?v=6733492db0": 471628,
+    "./tach-tra.webp?v=ae865991e6": 490464,
+    "./trung-thu-bia.webp?v=15f66b5d3d": 115330,
+    "./doi-dua-bia.webp?v=182fd2e3d9": 109116,
+    "./tam-bien-bia.webp?v=6b09c01f04": 107180,
+    "./cua-b-bia.webp?v=3df7cfd37b": 114130,
+    "./truong-tho-bia.webp?v=dae31fa064": 134194,
+    "./tach-tra-bia.webp?v=704c542876": 129072,
+    "./covers.webp?v=6e099a5c22": 200416,
+    "./doi-dua.avif?v=f1149dda9c": 272533,
+    "./tam-bien.avif?v=852eb418d0": 283823,
+    "./cua-b.avif?v=56744f7db8": 294457,
+    "./truong-tho.avif?v=cf68f11db3": 279745,
+    "./tach-tra.avif?v=d998ac7ee9": 285698,
+    "./trung-thu-bia.avif?v=7fb00578b8": 62374,
+    "./doi-dua-bia.avif?v=b61c143430": 62065,
+    "./tam-bien-bia.avif?v=5d00fc9d1b": 65069,
+    "./cua-b-bia.avif?v=e5ee0fb224": 67454,
+    "./truong-tho-bia.avif?v=dd68184338": 70257,
+    "./tach-tra-bia.avif?v=426545313c": 66200,
+    "./covers.avif?v=f3708baa54": 131111,
+    "./culture.avif?v=da8aa6a25f": 83288,
+    "./trung-thu-1-an.mp3?v=ca7254dc76": 33328,
+    "./trung-thu-2-me.mp3?v=b92b1d05c8": 38636,
+    "./trung-thu-3-an.mp3?v=44a8bf2614": 43391,
+    "./trung-thu-4-an.mp3?v=54213b4dd7": 29045,
+    "./doi-dua-1-an.mp3?v=4e78616886": 27655,
+    "./doi-dua-2-an.mp3?v=217dba4e6e": 37810,
+    "./doi-dua-3-minh.mp3?v=04a189631d": 47680,
+    "./doi-dua-4-minh.mp3?v=19857a2645": 44754,
+    "./tam-bien-1-an.mp3?v=7468905280": 30912,
+    "./tam-bien-2-an.mp3?v=8e9f342a14": 39076,
+    "./tam-bien-3-minh.mp3?v=8b92bfe6eb": 53942,
+    "./tam-bien-4-an.mp3?v=43b0bbc7a4": 42449,
+    "./cua-b-1-an.mp3?v=2a7262a2db": 49561,
+    "./cua-b-2-minh.mp3?v=3ea6f88781": 47725,
+    "./cua-b-3-minh.mp3?v=5b6db4ca3e": 40418,
+    "./cua-b-4-an.mp3?v=d849dd0277": 36704,
+    "./truong-tho-1-minh.mp3?v=0902977fc8": 49458,
+    "./truong-tho-2-an.mp3?v=a8336fc2cc": 29747,
+    "./truong-tho-3-minh.mp3?v=3198d0849e": 47993,
+    "./truong-tho-4-an.mp3?v=7c2dabb58f": 39776,
+    "./tach-tra-1-an.mp3?v=d9f7860457": 25446,
+    "./tach-tra-2-minh.mp3?v=d1cb12c959": 36880,
+    "./tach-tra-3-an.mp3?v=2b33538597": 33171,
+    "./tach-tra-4-minh.mp3?v=7c058f08a4": 37658
+  },
+  "lexicon": {
+    "./lexicon.mp3?v=fc9893f8fa": 10129214
+  }
+};
+// Keep opted-in files across app updates. Only current, content-versioned URLs are retained.
+const MEDIA_CACHE = 'duongyuyan-media';
 const scope = self.registration.scope;
-const home = new URL('./', scope);
-const start = new URL('./index.html', scope);
-const files = new Map(CORE.map(path => {
-  const url = new URL(path, scope);
-  return [url.pathname, url];
-}));
+const urlFor = path => new URL(path, scope);
+const home = urlFor('./'), start = urlFor('./index.html');
+const core = [home, ...CORE.map(urlFor)];
+const media = Object.values(PACKS).flatMap(pack => Object.keys(pack).map(urlFor));
+const files = new Map([...core, ...media].map(url => [url.pathname, url]));
+const optional = new Set(media.map(url => url.href));
+const jobs = new Map();
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    // Fetch the two entry points only once. addAll is atomic on failed downloads.
-    await cache.addAll(CORE.map(path => new Request(new URL(path, scope), {cache:'no-cache'})));
+    await cache.addAll(CORE.map(path => new Request(urlFor(path), {cache:'no-cache'})));
     await cache.put(home, await cache.match(start));
     await self.skipWaiting();
   })());
@@ -56,25 +126,118 @@ self.addEventListener('install', event => {
 
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
-    const old = (await caches.keys()).filter(key => /^duongyuyan-v\d+$/.test(key) && key !== CACHE_NAME);
+    const names = await caches.keys();
+    const old = names.filter(key => /^duongyuyan-v\d+$/.test(key) && key !== CACHE_NAME);
     await Promise.all(old.map(key => caches.delete(key)));
+    if (names.includes(MEDIA_CACHE)) {
+      const cache = await caches.open(MEDIA_CACHE);
+      const stale = (await cache.keys()).filter(req => !optional.has(req.url));
+      await Promise.all(stale.map(req => cache.delete(req)));
+    }
     await self.clients.claim();
   })());
 });
 
+async function entries(name) {
+  const cache = await caches.open(name);
+  return new Set((await cache.keys()).map(req => req.url));
+}
+
+async function report(clients, failed) {
+  const [shell, saved] = await Promise.all([entries(CACHE_NAME), entries(MEDIA_CACHE)]);
+  const ready = core.every(url => shell.has(url.href));
+  const packs = {};
+  for (const [id, pack] of Object.entries(PACKS)) {
+    const complete = Object.keys(pack).every(path => saved.has(urlFor(path).href));
+    packs[id] = {
+      bytes: Object.values(pack).reduce((sum, n) => sum+n, 0),
+      state: complete ? 'saved' : jobs.has(id) ? 'saving' : failed === id ? 'retry' : 'available'
+    };
+  }
+  for (const client of clients) client.postMessage({type:'offline-state', ready, packs});
+}
+
+// At most three downloads at a time. Retain successful files when a connection fails.
+async function download(id) {
+  const cache = await caches.open(MEDIA_CACHE);
+  const saved = await entries(MEDIA_CACHE);
+  const remaining = Object.entries(PACKS[id]).filter(([path]) => !saved.has(urlFor(path).href));
+  const controller = new AbortController();
+  async function next() {
+    while (remaining.length && !controller.signal.aborted) {
+      const [path, bytes] = remaining.shift();
+      const url = urlFor(path);
+      const timer = setTimeout(() => controller.abort(), 90000);
+      try {
+        const response = await fetch(url, {signal:controller.signal, redirect:'error'});
+        if (response.status !== 200) throw Error('Incomplete download');
+        const body = await response.blob();
+        if (body.size !== bytes) throw Error('Incorrect file length');
+        await cache.put(url, new Response(body, {headers:{'Content-Type':body.type, 'Content-Length':String(bytes)}}));
+      } catch (error) {
+        controller.abort();
+        throw error;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+  }
+  const results = await Promise.allSettled(Array.from({length:Math.min(3,remaining.length)}, next));
+  if (results.some(r => r.status === 'rejected')) throw Error('Download interrupted');
+}
+
+self.addEventListener('message', event => {
+  const {type, id} = event.data || {};
+  if (!event.source || (type !== 'offline-status' && type !== 'offline-save')) return;
+  event.waitUntil((async () => {
+    let failed;
+    if (type === 'offline-save') {
+      if (!Object.hasOwn(PACKS, id)) return;
+      if (!jobs.has(id)) jobs.set(id, download(id).finally(() => jobs.delete(id)));
+      try { await jobs.get(id); } catch { failed = id; }
+    }
+    const clients = type === 'offline-save' ? await self.clients.matchAll() : [event.source];
+    await report(clients, failed);
+  })().catch(() => event.source.postMessage({type:'offline-error', id})));
+});
+
+// Media elements (notably Safari) probe with bytes=0-1, then request a larger slice.
+// The HSK player also reads individual clips from the single long audio recording.
+async function audioResponse(response, range) {
+  const data = await response.blob();
+  const headers = new Headers({'Content-Type':'audio/mpeg','Accept-Ranges':'bytes'});
+  const match = range?.match(/^bytes=(\d*)-(\d*)$/i);
+  if (!match || (!match[1] && !match[2])) {
+    headers.set('Content-Length', String(data.size));
+    return new Response(data, {headers});
+  }
+  const first = match[1] ? Number(match[1]) : Math.max(0, data.size - Number(match[2]));
+  const last = match[1] && match[2] ? Math.min(Number(match[2]), data.size-1) : data.size-1;
+  if (first > last || first >= data.size) {
+    headers.set('Content-Range', 'bytes */'+data.size);
+    return new Response(null, {status:416, headers});
+  }
+  headers.set('Content-Range', 'bytes '+first+'-'+last+'/'+data.size);
+  headers.set('Content-Length', String(last-first+1));
+  return new Response(data.slice(first,last+1), {status:206, headers});
+}
+
 self.addEventListener('fetch', event => {
   const request = event.request;
-  if (request.method !== 'GET' || request.headers.has('Range')) return;
+  if (request.method !== 'GET') return;
   const url = new URL(request.url);
-  if (url.origin !== home.origin) return;
-  // Only the two SPA entry points and explicitly listed files belong to this worker.
-  const key = url.pathname === home.pathname ? home : files.get(url.pathname);
-  if (!key || (key.search && url.search && key.search !== url.search)) return;
+  const key = files.get(url.pathname);
+  if (url.origin !== home.origin || !key || (key.search && url.search && key.search !== url.search)) return;
+  const audio = key.pathname.endsWith('.mp3');
+  const range = request.headers.get('Range');
+  if (range && !audio) return;
   event.respondWith((async () => {
-    const cached = await caches.match(key, {cacheName:CACHE_NAME}).catch(() => null);
-    if (cached) return cached;
+    const extra = optional.has(key.href);
+    const cached = await caches.match(key, {cacheName:extra ? MEDIA_CACHE : CACHE_NAME}).catch(() => null);
+    if (cached) return audio ? audioResponse(cached, range) : cached;
     const response = await fetch(request);
-    if (response.status === 200 && !response.redirected) {
+    // Never turn normal streaming or a range request into a full download.
+    if (!extra && !range && response.status === 200 && !response.redirected) {
       try {
         const cache = await caches.open(CACHE_NAME);
         await cache.put(key, response.clone());
