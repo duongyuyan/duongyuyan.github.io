@@ -1,6 +1,6 @@
 'use strict';
 // Increment on release. Only retire DuongYuyan's previous versions after a full install.
-const CACHE_NAME = 'duongyuyan-v2';
+const CACHE_NAME = 'duongyuyan-v3';
 const CORE = [
   './index.html',
   './manifest.json',
