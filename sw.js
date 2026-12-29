@@ -1,6 +1,6 @@
 'use strict';
 // Increment on release. Only retire DuongYuyan's previous versions after a full install.
-const CACHE_NAME = 'duongyuyan-v4.1';
+const CACHE_NAME = 'duongyuyan-v4.2';
 const CORE = [
   './index.html',
   './manifest.json',
@@ -25,6 +25,8 @@ const CORE = [
   './cormorant-garamond-latin-wght-italic.woff2?v=fabf122f73',
   './trio.webp?v=dda6a501b7',
   './culture.webp?v=3d55765c6d',
+  './ba.webp?v=c00643bf82',
+  './hen-tra.webp?v=3df7bacebb',
   './trung-thu.webp?v=1a4a3309d5',
   './noto-sans-sc-lesson.woff2?v=76bfe692ab',
   './noto-serif-sc-lesson.woff2?v=1aed836cea',
@@ -40,6 +42,11 @@ const CORE = [
   './covers.avif?v=f3708baa54',
   './culture.avif?v=da8aa6a25f',
   './ld.svg?v=e36d69a729',
+  './meo-ben-sach.webp?v=978ce5e72e',
+  './colours-thumb.webp?v=d20c68314c',
+  './colours.jpg?v=4f5504a815',
+  './gced-thumb.webp?v=2853cc5b09',
+  './gced.jpg?v=8537e5ab47',
   './trang.mp3?v=18d11c22b2',
   './thuyen.mp3?v=12a4159866',
   './hoa.mp3?v=b9af7c6318',
