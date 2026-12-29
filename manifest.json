@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "DuongYuyan – Học tiếng Trung qua Truyện dưới trăng",
+  "short_name": "DuongYuyan",
+  "description": "Học tiếng Trung HSK 3.0 qua câu chuyện văn hóa, thẻ lật từ vựng và quiz tương tác.",
+  "lang": "vi",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FDF6F0",
+  "theme_color": "#C87A80",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
