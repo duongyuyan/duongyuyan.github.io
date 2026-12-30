@@ -681,6 +681,13 @@ mark{color:#822f53;background:#fbe5ec}.blank{border-color:var(--rose)}
  #sheet[data-screen=result] .moon-seal{width:48px}
  #sheet[data-screen=result] .hint{line-height:1.4;font-size:13px}
 }
+/* After a missed warm-up, keep the three glosses and both actions in view. */
+@media(orientation:landscape) and (max-height:390px){
+ #sheet[data-screen=result] .recap{margin-bottom:5px}
+ #sheet[data-screen=result] .recap>div{padding-block:clamp(2px,calc(10dvh - 32px),7px)}
+ #sheet[data-screen=result] .recap+.hint{margin:4px 0;line-height:1.26}
+ #sheet[data-screen=result] .recap~.actions{margin-top:5px}
+}
 .entry{background:none;color:var(--ink)}
 .talk{width:max-content}
 
@@ -2890,7 +2897,9 @@ function reward(r,id,times=1){
   state.stock[slot]=Math.min(99999999,state.stock[slot]+1);
   const p=state.pets[r.pet];p.mood=Math.min(100,p.mood+3);grow(r.pet,10);
   if(!state.known.includes(id))state.known.push(id);
-  if(r.review&&(isGrammar(r,id)||!state.grammarMissed.includes(id)))clearMiss(id);
+  // A correct answer clears the same kind of error, including a warm-up retry.
+  // Finishing a memory board does not answer a pending quiz question.
+  if(r.mode!==2 && state.missed.includes(id) && isGrammar(r,id)===state.grammarMissed.includes(id))clearMiss(id);
 }
 function progress(n,max,extra){
   return '<div class="q-progress"><span>'+extra+'</span><progress aria-label="'+extra+'" aria-valuetext="'+n+ui(" trên "," /")+max+'" max="'+max+'" value="'+n+'"></progress><span>'+n+' / '+max+'</span></div>';

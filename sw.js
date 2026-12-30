@@ -1,6 +1,6 @@
 'use strict';
 // Increment on release. Only retire DuongYuyan's previous versions after a full install.
-const CACHE_NAME = 'duongyuyan-v4.5.5';
+const CACHE_NAME = 'duongyuyan-v4.5.6';
 const CORE = [
   './index.html',
   './nguyet-thu-hsk.html',
@@ -19,7 +19,6 @@ const CORE = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './lune-tab.svg?v=37d55ff0d4',
-  './moon.webp?v=854c39d113',
   './mobile.webp?v=47bf4fbf99',
   './trung-thu-bia.avif?v=7fb00578b8',
   './trung-thu-bia.webp?v=15f66b5d3d',
@@ -69,7 +68,9 @@ const CORE = [
   './oanh-2.mp3?v=bddc95bdbd',
   './oanh-3.mp3?v=42459e1917',
   './oanh-4.mp3?v=1145ff065b',
-  './oanh-5.mp3?v=f65a0c06f3'
+  './oanh-5.mp3?v=f65a0c06f3',
+  // Cache the landscape cover last. Portrait phones render from mobile.webp.
+  './moon.webp?v=854c39d113'
 ];
 // This list is regenerated with the exact hashed URLs and file sizes for Pages.
 const PACKS = {
@@ -304,7 +305,15 @@ self.addEventListener('fetch', event => {
     const extra = optional.has(key.href);
     const cached = await caches.match(key, {cacheName:extra ? MEDIA_CACHE : CACHE_NAME}).catch(() => null);
     if (cached) return audio ? audioResponse(cached, range) : cached;
-    const response = await fetch(request);
+    let response;
+    try {
+      response = await fetch(request);
+    } catch (error) {
+      // A restored note can prefetch a clip before offline status arrives.
+      // Let the reader choose device speech when the optional pack is missing.
+      if (extra && audio) return new Response(null, {status:503, headers:{'Cache-Control':'no-store'}});
+      throw error;
+    }
     // Never turn normal streaming or a range request into a full download.
     if (!extra && !range && response.status === 200 && !response.redirected) {
       try {

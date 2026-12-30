@@ -41,6 +41,11 @@ link.href=matchMedia('(min-width:701px), (orientation:landscape) and (min-width:
 .home .shortcuts{grid-template-columns:repeat(4,minmax(0,1fr))}
 .home .moonpet{--tint:234,238,254;background:rgb(var(--tint))}
 .home .moonpet:before{background:linear-gradient(126deg,#d4e0ff45,#ffe3ef45),var(--lake) 42% 62% / 193% auto no-repeat;mask-image:none;-webkit-mask-image:none}
+/* Share the phone cover with the small lake behind the cat. This follows
+   the cover preload query, including short landscape windows. */
+@media(max-width:700px) and (orientation:portrait),(max-width:549px){
+  .home .moonpet:before{background:linear-gradient(126deg,#d4e0ff45,#ffe3ef45),url(mobile.webp?v=47bf4fbf99) left 88% / 218% auto no-repeat}
+}
 .home .moonpet:after{background:linear-gradient(103deg,#eceffe 15%,#eceffedb 37%,transparent 85%)}
 .pet-portrait{position:absolute;z-index:0;right:2%;bottom:0;width:41%;height:100%;pointer-events:none;transition:transform .55s var(--ease);transform-origin:60% 95%}
 .moonpet :is(strong,span,.icon){position:relative;z-index:1}
@@ -50,7 +55,7 @@ link.href=matchMedia('(min-width:701px), (orientation:landscape) and (min-width:
 .moonpet[data-pet="1"] .pet-portrait:after{aspect-ratio:571/887;top:-20%;height:117%;background-position-x:46.55%}
 .moonpet[data-pet="2"] .pet-portrait:after{aspect-ratio:640/887;top:-12%;height:109%;background-position-x:100%}
 @media(hover:hover){.moonpet:hover .pet-portrait{transform:scale(1.045) rotate(-2deg)}}
-@media(min-width:1001px) and (min-aspect-ratio:10/11), (min-width:900px) and (min-aspect-ratio:5/4){
+@media(min-width:1001px) and (min-aspect-ratio:10/11), (min-width:768px) and (min-aspect-ratio:6/5){
   .home .shortcut{aspect-ratio:1.45;padding:1.52cqw}
   .home .shortcut:not(.moonpet):before{background-size:auto 304%;background-position:right var(--at-y)}
   .home .shortcut:not(.moonpet):after{background:linear-gradient(100deg,rgb(var(--tint)) 2%,rgba(var(--tint),.94) 40%,rgba(var(--tint),.26) 70%,transparent 84%)}
@@ -63,7 +68,7 @@ link.href=matchMedia('(min-width:701px), (orientation:landscape) and (min-width:
   .home .shortcut.tales:after{background:linear-gradient(108deg,#ffeaefff 16%,#ffeaeff0 37%,#ffeaef69 53%,transparent 66%)}
   .home .moonpet .pet-portrait{height:81%;width:43%;right:1%}
 }
-@media(max-width:899px),(max-width:1000px) and (aspect-ratio < 5/4),(min-width:1001px) and (max-aspect-ratio:10/11){
+@media(width < 768px),(max-width:1000px) and (aspect-ratio < 6/5),(min-width:1001px) and (max-aspect-ratio:10/11){
   .home .shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .home .shortcut{aspect-ratio:auto;height:clamp(132px,20cqw,190px);display:flex;align-items:flex-start;padding:2.3cqw;justify-content:start;background:rgb(var(--tint))}
   .home .shortcut:not(.moonpet):before{background-size:auto 304%;background-position:right var(--at-y);mask-image:linear-gradient(90deg,transparent 22%,black 58%);-webkit-mask-image:linear-gradient(90deg,transparent 22%,black 58%)}
@@ -85,7 +90,7 @@ link.href=matchMedia('(min-width:701px), (orientation:landscape) and (min-width:
 @media(min-width:480px) and (max-width:700px){.home .shortcut{height:32cqw}}
 @media(min-width:701px) and (max-aspect-ratio:10/11){.home .shortcut{height:27cqw}.home .moonpet .pet-portrait{height:90%}}
 @media(max-width:359px){.home .shortcut span{font-size:11px}.home .shortcut{padding-inline:3cqw}}
-@media(min-width:701px) and (max-width:1000px) and (min-aspect-ratio:10/11) and (aspect-ratio < 5/4), (min-width:701px) and (max-width:899px) and (min-aspect-ratio:5/4){.home .shortcut.moonpet:before{background-size:cover,170% auto;background-position:center,30% 65%}.home .moonpet .pet-portrait{width:38%}}
+@media(min-width:701px) and (max-width:1000px) and (min-aspect-ratio:10/11) and (aspect-ratio < 6/5), (min-width:701px) and (width < 768px) and (min-aspect-ratio:6/5){.home .shortcut.moonpet:before{background-size:cover,170% auto;background-position:center,30% 65%}.home .moonpet .pet-portrait{width:38%}}
 .pet-portrait canvas{display:none}
 .topbar .lang-switch{width:88px}
 .topbar .book{min-height:44px}
@@ -99,7 +104,7 @@ link.href=matchMedia('(min-width:701px), (orientation:landscape) and (min-width:
 @media(max-width:355px){.topbar .book .icon{display:none}}
 .moonpet:is([data-pet="3"],:not([data-pet])) .pet-portrait:after,.moonpet:is([data-pet="3"],:not([data-pet])) .pet-portrait:before{content:none}
 .moonpet:is([data-pet="3"],:not([data-pet])) .pet-portrait canvas{display:block;position:absolute;bottom:1%;left:50%;transform:translateX(-50%);height:93%;width:auto;max-width:none;filter:drop-shadow(1px 3px 4px #35457520)}
-@media(min-width:1001px) and (min-aspect-ratio:10/11), (min-width:900px) and (min-aspect-ratio:5/4){.home .moonpet[data-pet="3"] .pet-portrait{right:4%;height:74%}}
+@media(min-width:1001px) and (min-aspect-ratio:10/11), (min-width:768px) and (min-aspect-ratio:6/5){.home .moonpet[data-pet="3"] .pet-portrait{right:4%;height:74%}}
 @media(max-width:700px){.home .moonpet[data-pet="3"] .pet-portrait{height:62%;right:4%;width:55%}}
 </style><link rel="preload" href="moon-study.js?v=ffa3e2e286" as="script"><style>
 /* The same review queue is visible in both notebooks. */
@@ -199,10 +204,17 @@ link.href=matchMedia('(min-width:701px), (orientation:landscape) and (min-width:
   #kho-hsk .shelf-head{margin-bottom:6px}
   #kho-hsk .word-grid:not(.compact){gap:7px}
   #kho-hsk .word-grid:not(.compact) .word{min-height:84px;padding:6px 10px;flex-flow:row wrap;align-items:baseline;align-content:flex-start;column-gap:6px}
-  #kho-hsk .word-grid:not(.compact) .word .hanzi{max-width:calc(100% - 30px);font-size:23px}
+  #kho-hsk .word-grid:not(.compact) .word .hanzi{max-width:calc(100% - 36px);font-size:23px}
   #kho-hsk .word-grid:not(.compact) .word .hanzi.long-term{font-size:19px}
-  #kho-hsk .word-grid:not(.compact) .word .pinyin{margin-right:27px;font-size:12px;max-width:calc(100% - 27px)}
-  #kho-hsk .word-grid:not(.compact) .word .translation{flex:0 0 100%;margin-top:1px;font-size:13px}
+  #kho-hsk .word-grid:not(.compact) .word .pinyin{margin-right:36px;font-size:12px;max-width:calc(100% - 36px)}
+  /* Keep the first line of meaning below the 44px bookmark hit area. */
+  #kho-hsk .word-grid:not(.compact) .word .translation{flex:0 0 100%;margin-top:9px;font-size:13px}
+  #shelves #pages{position:static;padding-block:4px}
+  @media(max-height:690px){
+    #kho-hsk .filters{gap:1px}
+    #kho-hsk .shelf-head{margin-bottom:2px}
+    #kho-hsk .word-grid:not(.compact) .word{padding-bottom:4px}
+  }
   #kho-hsk .word-grid:not(.compact) .word .tags{flex:0 0 100%;padding-top:3px}
 }
 /* Keep saved entries and today's review visible on the first phone screen. */
@@ -276,13 +288,14 @@ link.href=matchMedia('(min-width:701px), (orientation:landscape) and (min-width:
 @media(min-width:1001px) and (min-aspect-ratio:10/11) {
   .home{width:100%;margin-inline:auto;max-width:max(880px,calc((100svh - var(--bar) - 94px)*1.83))}
 }
-@media(min-width:900px) and (max-width:1000px) and (min-aspect-ratio:5/4){
-  .home .shortcuts a.shortcut{height:auto;display:flex;flex-direction:column;align-items:flex-start;justify-content:start}
+@media(min-width:768px) and (max-width:1000px) and (min-aspect-ratio:6/5){
+  .home .cover{aspect-ratio:2.76}
+  .home .shortcuts a.shortcut{min-width:0;min-height:124px;aspect-ratio:auto;height:clamp(124px,16.3cqw,157px);display:flex;flex-direction:column;align-items:flex-start;justify-content:start}
   .home .shortcuts .shortcut .icon{position:static;margin-top:auto;height:32px;width:32px}
 }
-@media(min-width:1001px) and (min-aspect-ratio:10/11), (min-width:900px) and (min-aspect-ratio:5/4) {
+@media(min-width:1001px) and (min-aspect-ratio:10/11), (min-width:768px) and (min-aspect-ratio:6/5) {
   @container (max-width:980px) {
-    html[lang=vi] .home .shortcuts .shortcut strong{font-size:2.12cqw;max-width:98%}
+    html[lang=vi] .home .shortcuts .shortcut strong{font-size:clamp(16px,2.12cqw,21px);max-width:98%}
     .home .shortcut span{max-width:86%}
   }
 }
@@ -398,6 +411,18 @@ link.href=matchMedia('(min-width:701px), (orientation:landscape) and (min-width:
  .culture-page .glossary-heading{flex-wrap:nowrap;gap:0}
  .culture-page .glossary-heading h3{font-size:16px;white-space:nowrap}
 }
+/* Large portrait tablets have a desktop header but enough height for a
+   full illustration above the dialogue. Keep both columns in landscape. */
+@media(min-width:861px) and (max-aspect-ratio:10/11) and (min-height:1000px) {
+ #story{max-width:clamp(560px,47svh,640px)}
+ #story .story-top{margin:0 0 10px}
+ #story .spread{grid-template-columns:minmax(0,1fr);background:#fffdfe}
+ #story .frame{width:min(100%,max(380px,100svh - 650px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));justify-self:center;border-radius:0 0 13px 13px}
+ #story .leaf{gap:clamp(7px,1svh,14px);padding:clamp(16px,calc(4svh - 29px),25px) clamp(22px,3.4vw,35px)}
+ #story #story-title{font-size:26px}
+ #story #aside-note{padding-top:10px}
+ #story .line-py,#story .line-vi{margin-top:5px}
+}
 /* Story controls keep their tap area when text or screen orientation changes. */
 #story .reader-copy{display:contents}
 #story :is(.reading-options,.lang-switch) button,#story :is(.journal-save,.hear-line,.voice-speed,.story-clear,.story-save,.more){min-width:44px;min-height:44px}
@@ -475,7 +500,7 @@ link.href=matchMedia('(min-width:701px), (orientation:landscape) and (min-width:
 .culture-page .lexicon .icon{width:18px;margin:0 13px 0 4px}
 @media(min-width:701px) and (min-height:616px) and (max-width:899px),
       (min-width:900px) and (max-aspect-ratio:11/10){
-  .culture-page{min-width:0;max-width:clamp(min(100%,570px),calc((100svh - 551px)*1.49 + 26px),100%)}
+  .culture-page{min-width:0;max-width:clamp(min(100%,570px),calc((100svh - 551px - env(safe-area-inset-top) - env(safe-area-inset-bottom))*1.49 + 26px),100%)}
   .culture-page .lexicon .exhibit{height:clamp(118px,14svh,min(20vw,188px))}
   .culture-page .lexicon .caption{gap:6px;min-height:40px;padding-left:9px}
   .culture-page .lexicon .icon{display:none}
@@ -494,16 +519,17 @@ link.href=matchMedia('(min-width:701px), (orientation:landscape) and (min-width:
   .culture-page .lexicon .caption [lang=vi]{font-size:clamp(11px,3vw,13px)}
 }
 @media(max-width:519px),(max-width:700px) and (min-height:616px){
-  .culture-page{--art-row:clamp(68px,calc(10svh - 4px),105px)}
+  .culture-page{--art-row:clamp(68px,calc(10svh - 4px),105px);--insets:calc(env(safe-area-inset-top) + env(safe-area-inset-bottom))}
   .culture-page .lexicon .exhibit{grid-template-columns:1fr;grid-template-rows:1fr auto;height:var(--art-row)}
   .culture-page .lexicon .canvas{grid-column:1/-1;min-height:0}
   .culture-page .lexicon .caption{display:flex;justify-content:center;gap:5px;min-height:30px;padding:3px 0}
 }
 @media(max-width:479px) and (min-height:740px){
-  .culture-page .cover-art{height:clamp(74px,calc((100svh - var(--art-row) - 441px)/3),45vw)}
+  .culture-page #bookshelf{row-gap:clamp(6px,calc(1.45svh - var(--insets) * .08),15px)}
+  .culture-page .cover-art{height:clamp(64px,calc((100svh - var(--art-row) - 441px - var(--insets))/3),45vw)}
 }
 @media(max-width:519px) and (max-height:739px), (min-width:480px) and (max-width:700px) and (min-height:616px) and (max-height:930px){
-  .culture-page .volume{height:clamp(44px,calc((100svh - var(--art-row) - 251px)/6),76px)}
+  .culture-page .volume{height:clamp(44px,calc((100svh - var(--art-row) - 251px - var(--insets))/6),76px)}
 }
 @media(min-width:520px) and (max-height:615px){
   .culture-page .lexicon .exhibit{grid-template-columns:56% minmax(0,1fr)}
@@ -716,7 +742,7 @@ link.href=matchMedia('(min-width:701px), (orientation:landscape) and (min-width:
 .lesson-note .ref-link{display:inline-flex;min-height:44px;align-items:center}
 /* Give the shortcuts a share of the extra height on portrait tablets.
    The cover and its audio targets still use the same coordinate system. */
-@media(min-width:701px) and (max-width:1100px) and (max-aspect-ratio:4/5){
+@media(min-width:701px) and (max-width:1200px) and (max-aspect-ratio:4/5){
  #main:has(.home:not([hidden])){margin-block:auto}
  .home .shortcuts{gap:clamp(14px,calc(4svh - 28px),20px)}
  .home .shortcuts .shortcut{height:clamp(27cqw,calc(50svh - 27cqw - 159px),34cqw);padding:3cqw}
@@ -802,6 +828,17 @@ button[data-hear][aria-busy=true] .icon{visibility:visible;stroke:none;border:2p
  #panel.trial .sketch{max-width:191px}
  #panel.booking .panel-head{padding-block:0}
  #panel.booking:has(#preview:not([hidden])) #panel-title{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+}
+
+/* Six cards stay on the same page when rotating a large portrait tablet. */
+@media(min-width:861px) and (max-width:1200px) and (max-aspect-ratio:4/5) and (min-height:1080px){
+  #kho-hsk .word-grid:not(.compact){grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.4svh,21px)}
+  #kho-hsk .word-grid:not(.compact) .word{min-height:clamp(164px,calc((100svh - 628px)/3),276px);padding:clamp(20px,2.5vw,29px) 6%}
+  #kho-hsk .word-grid:not(.compact) .word .hanzi{font-size:clamp(34px,4vw,44px)}
+  #kho-hsk .word-grid:not(.compact) .word .hanzi.long-term{font-size:clamp(26px,3.1vw,34px)}
+  #kho-hsk .word-grid:not(.compact) .word .pinyin{font-size:clamp(16px,1.75vw,19px);margin-right:36px}
+  #kho-hsk .word-grid:not(.compact) .word .translation{margin-top:12px;font-size:clamp(17px,1.85vw,20px)}
+  #kho-hsk .word-grid:not(.compact) .save-word{right:14px;top:14px}
 }
 </style>
 </head>
@@ -1400,7 +1437,8 @@ const site={instagram:"luneduong",portrait:"",calendly:"",zalo:"",wechat:"",teac
 // A visit from the courtyard already created one entry for the booking sheet.
 let fromGame = location.hash==="#lien-he" && history.length>1 &&
   document.referrer.split(/[?#]/)[0]===new URL("./nguyet-thu-hsk.html",location.href).href;
-function show(a,restoring=false){
+function isMemo(state){return state?.sheet===workbook.id&&state.memoKey!=null}
+function show(a,restoring=false,context){
   stopSpeech();
   a.classList.remove("closing");
   if(!a.open){
@@ -1408,11 +1446,13 @@ function show(a,restoring=false){
       if(fromGame && a===panel && panel.classList.contains("booking") && location.hash==="#lien-he"){
         fromGame=false;
         history.replaceState({sheet:a.id},"",location.href);
-      } else if(!restoring)history.pushState({sheet:a.id},"",location.href);
+      } else if(!restoring)history.pushState({...context,sheet:a.id},"",location.href);
     }catch{}
     a.showModal();
   }
-a.scrollTop=0,$("[data-close]",a)?.focus({preventScroll:!0})}window.addEventListener("popstate",a=>{const i=[...stack].reverse().find(N=>N.open&&!N.classList.contains("closing"));i&&a.state?.sheet!==i.id&&dismiss(i,!0)});function dismiss(a,i=!1){a.classList.contains("closing")||(stopSpeech(),a.classList.add("closing"),!i&&history.state?.sheet===a.id&&history.back(),setTimeout(()=>{a.classList.contains("closing")&&(a.close(),a.replaceChildren(),a.classList.remove("closing"))},reduced.matches?0:180))}function afterPanelClose(a){if(!panel.open){a();return}const i=location.href;panel.addEventListener("close",()=>{location.href===i&&a()},{once:!0}),dismiss(panel)}for(const a of stack)a.addEventListener("cancel",i=>{i.preventDefault(),dismiss(a)}),a.addEventListener("click",i=>{if(i.target.closest("[data-close]")&&dismiss(a),i.target!==a)return;const N=a.getBoundingClientRect();(i.clientX<N.left||i.clientX>N.right||i.clientY<N.top||i.clientY>N.bottom)&&dismiss(a)});
+a.scrollTop=0,$("[data-close]",a)?.focus({preventScroll:!0})}window.addEventListener("popstate",a=>{const i=[...stack].reverse().find(N=>N.open&&!N.classList.contains("closing"));// Forward from a dictionary card to its note must keep the underlying card open.
+  if(i&&a.state?.sheet!==i.id&&!(i===drawer&&isMemo(a.state)&&a.state.word))dismiss(i,true);
+});function dismiss(a,i=!1){a.classList.contains("closing")||(stopSpeech(),a.classList.add("closing"),!i&&history.state?.sheet===a.id&&history.back(),setTimeout(()=>{a.classList.contains("closing")&&(a.close(),a.replaceChildren(),a.classList.remove("closing"))},reduced.matches?0:180))}function afterPanelClose(a){if(!panel.open){a();return}const i=location.href;panel.addEventListener("close",()=>{location.href===i&&a()},{once:!0}),dismiss(panel)}for(const a of stack)a.addEventListener("cancel",i=>{i.preventDefault(),dismiss(a)}),a.addEventListener("click",i=>{if(i.target.closest("[data-close]")&&dismiss(a),i.target!==a)return;const N=a.getBoundingClientRect();(i.clientX<N.left||i.clientX>N.right||i.clientY<N.top||i.clientY>N.bottom)&&dismiss(a)});
 // One language preference for the site and the courtyard. Do not echo storage events.
 function switchLanguage(next,remember=false) {
   if ((next!=="vi"&&next!=="zh")||lang===next) return;
@@ -1580,7 +1620,28 @@ function fitMemo(sheet){
     sheet.classList.remove("memo-keyboard");
   },{once:true});
 }
-function ft(e,s,M){const n="duongyuyan-draft-"+s,l=$(".memo textarea",e),L=document.createElement("div");L.className="draft-row",L.innerHTML='<span></span><button type="button">'+t("Bỏ nháp","取消修改")+"</button>",l.closest(".memo").after(L);const I=$("span",L),B=et.get(s)??a(n,null);typeof B=="string"&&(l.value=B.slice(0,l.maxLength));function V(){L.hidden=l.value===M,I.textContent=t("Bản nháp trên máy","修改尚未保存"),L.hidden?et.delete(s):et.set(s,l.value);try{L.hidden?localStorage.removeItem(n):localStorage.setItem(n,JSON.stringify(l.value))}catch{I.textContent=t("Nháp trong lần mở này","仅在本次打开时保留")}}return l.addEventListener("input",V),$("button",L).onclick=()=>{M=m.memo[s]||"",l.value=M,V(),l.focus()},typeof B=="string"?V():L.hidden=!0,()=>{et.delete(s);try{a(n,null)===l.value&&localStorage.removeItem(n)}catch{}}}function rt(e){const s=E.get(e);if(!s)return;const M=ct(s),n=m.memo[e]||"",l=workbook;l.className="journal-sheet",l.innerHTML='<div class="room-head"><span>'+esc(tt(s))+"</span>"+dt(e,t("Lưu vào sổ","收藏"))+'<button class="icon-btn" data-close aria-label="'+t("Đóng","关闭")+'">'+icon("x")+'</button></div><div class="entry-body"><div class="head-expression"><h2 id="task-name" lang="zh-CN">'+esc(s.han)+"</h2>"+(s.extra?"":'<button class="icon-btn speak-one" aria-label="'+t("Nghe","播放")+'">'+icon("volume-2")+"</button>")+'</div><p lang="zh-Latn">'+esc(s.py)+'</p><p lang="vi">'+esc(s.sense[0])+'</p><small role="status" class="speech-note"></small>'+(M?'<div class="excerpt"><button class="more play-context">'+icon("volume-2")+esc(tt(M))+" · "+(M.pos+1)+"/4</button>"+(s.line?"":'<p lang="zh-CN">'+esc(M.han)+"</p><p>"+esc(M.sense[0])+"</p>")+'<button class="more return-page">'+t("Xem lại ngữ cảnh","回看原文")+icon("arrow-right")+"</button></div>":"")+'<label class="memo">'+t("Ghi chú của mình","我的笔记")+'<textarea maxlength="1000" rows="3" placeholder="'+t("Ghi lại điều bạn muốn nhớ…","写下你想记住的内容…")+'">'+esc(n)+'</textarea></label></div><div class="room-actions"><button data-memo class="btn primary">'+t("Lưu ghi chú","保存笔记")+"</button>"+(s.level&&!s.moon?'<button class="more open-hsk">'+t("Mở từ trong kho","查看词条")+icon("arrow-right")+"</button>":"")+"</div>";const L=ft(l,e,n);f.prepare?.(s),show(l),fitMemo(l);const I=(B,V)=>f.speak(B,V,$(".speech-note",l));if(!s.extra){const B=$(".speak-one",l);B.dataset.pack=s.line?"stories":s.clip?"lexicon":"",B.onclick=V=>I(s,V.currentTarget)}M&&($(".play-context",l).onclick=B=>I(M,B.currentTarget),$(".return-page",l).onclick=()=>at(()=>f.readPage(M.ep,M.pos,true))),s.level&&!s.moon&&($(".open-hsk",l).onclick=()=>at(()=>y.open(e))),$("[data-memo]",l).onclick=()=>{const B=$("textarea",l).value.trim();Z(),B?m.memo[e]=B:delete m.memo[e],B&&!q(e)&&u(e,s.from),O(),W||(L(),v(t("Đã lưu thay đổi.","已保存修改。"))),dismiss(l)}}function at(e){workbook.addEventListener("close",e,{once:!0}),dismiss(workbook)}function lt(e){return e.normalize("NFD").replace(new RegExp("\\p{M}","gu"),"").toLowerCase().replaceAll("đ","d").replace(/\s/g,"")}// Render pending game questions alongside the existing notebook. Read the
+function ft(e,s,M){const n="duongyuyan-draft-"+s,l=$(".memo textarea",e),L=document.createElement("div");L.className="draft-row",L.innerHTML='<span></span><button type="button">'+t("Bỏ nháp","取消修改")+"</button>",l.closest(".memo").after(L);const I=$("span",L),B=et.get(s)??a(n,null);typeof B=="string"&&(l.value=B.slice(0,l.maxLength));function V(){L.hidden=l.value===M,I.textContent=t("Bản nháp trên máy","修改尚未保存"),L.hidden?et.delete(s):et.set(s,l.value);try{L.hidden?localStorage.removeItem(n):localStorage.setItem(n,JSON.stringify(l.value))}catch{I.textContent=t("Nháp trong lần mở này","仅在本次打开时保留")}}return l.addEventListener("input",V),$("button",L).onclick=()=>{M=m.memo[s]||"",l.value=M,V(),l.focus()},typeof B=="string"?V():L.hidden=!0,()=>{et.delete(s);try{a(n,null)===l.value&&localStorage.removeItem(n)}catch{}}}
+// Only the entry key and navigation context belong in history. The actual
+// draft remains in the notebook's existing storage with its in-memory fallback.
+let journalTimer;
+function rememberJournal(){
+  clearTimeout(journalTimer);
+  if(route!=="so-tay"||history.state?.sheet||location.hash!=="#so-tay")return;
+  const journalList={scope:C,query:D,limit:z,top:scrollY};
+  if(JSON.stringify(history.state?.journalList)===JSON.stringify(journalList))return;
+  try{history.replaceState({...history.state,journalList},"")}catch{}
+}
+window.addEventListener("pagehide",rememberJournal);
+window.addEventListener("popstate",event=>{
+  const list=event.state?.journalList;
+  if(route!=="so-tay"||location.hash!=="#so-tay"||!list)return;
+  clearTimeout(journalTimer);
+  if(list.scope!==C||list.query!==D||list.limit!==z)_();
+});
+function rt(e,restoring=false){
+  const s=E.get(e);if(!s)return;
+  if(!restoring)rememberJournal();
+const M=ct(s),n=m.memo[e]||"",l=workbook;l.className="journal-sheet",l.innerHTML='<div class="room-head"><span>'+esc(tt(s))+"</span>"+dt(e,t("Lưu vào sổ","收藏"))+'<button class="icon-btn" data-close aria-label="'+t("Đóng","关闭")+'">'+icon("x")+'</button></div><div class="entry-body"><div class="head-expression"><h2 id="task-name" lang="zh-CN">'+esc(s.han)+"</h2>"+(s.extra?"":'<button class="icon-btn speak-one" aria-label="'+t("Nghe","播放")+'">'+icon("volume-2")+"</button>")+'</div><p lang="zh-Latn">'+esc(s.py)+'</p><p lang="vi">'+esc(s.sense[0])+'</p><small role="status" class="speech-note"></small>'+(M?'<div class="excerpt"><button class="more play-context">'+icon("volume-2")+esc(tt(M))+" · "+(M.pos+1)+"/4</button>"+(s.line?"":'<p lang="zh-CN">'+esc(M.han)+"</p><p>"+esc(M.sense[0])+"</p>")+'<button class="more return-page">'+t("Xem lại ngữ cảnh","回看原文")+icon("arrow-right")+"</button></div>":"")+'<label class="memo">'+t("Ghi chú của mình","我的笔记")+'<textarea maxlength="1000" rows="3" placeholder="'+t("Ghi lại điều bạn muốn nhớ…","写下你想记住的内容…")+'">'+esc(n)+'</textarea></label></div><div class="room-actions"><button data-memo class="btn primary">'+t("Lưu ghi chú","保存笔记")+"</button>"+(s.level&&!s.moon?'<button class="more open-hsk">'+t("Mở từ trong kho","查看词条")+icon("arrow-right")+"</button>":"")+"</div>";const L=ft(l,e,n);f.prepare?.(s),show(l,restoring,{...history.state,memoKey:e}),fitMemo(l);const I=(B,V)=>f.speak(B,V,$(".speech-note",l));if(!s.extra){const B=$(".speak-one",l);B.dataset.pack=s.line?"stories":s.clip?"lexicon":"",B.onclick=V=>I(s,V.currentTarget)}M&&($(".play-context",l).onclick=B=>I(M,B.currentTarget),$(".return-page",l).onclick=()=>at(()=>f.readPage(M.ep,M.pos,true))),s.level&&!s.moon&&($(".open-hsk",l).onclick=()=>at(()=>y.open(e))),$("[data-memo]",l).onclick=()=>{const B=$("textarea",l).value.trim();Z(),B?m.memo[e]=B:delete m.memo[e],B&&!q(e)&&u(e,s.from),O(),W||(L(),v(t("Đã lưu thay đổi.","已保存修改。"))),dismiss(l)}}function at(e){workbook.addEventListener("close",e,{once:!0}),dismiss(workbook)}function lt(e){return e.normalize("NFD").replace(new RegExp("\\p{M}","gu"),"").toLowerCase().replaceAll("đ","d").replace(/\s/g,"")}// Render pending game questions alongside the existing notebook. Read the
 // current save on every refresh, including when returning from the back cache.
 function moonSection(filter,query){
   if(filter!=='all')return '';
@@ -1600,20 +1661,25 @@ function moonSection(filter,query){
     rows.slice(0,2).map(row).join('')+(rows.length>2?'<details><summary>'+t('Xem thêm '+(rows.length-2)+' mục','展开其余 '+(rows.length-2)+' 项')+'</summary>'+rows.slice(2).map(row).join('')+'</details>':'')+'</section>';
 }
 
-function Y(){const errors=moonSection(C,D);let e=j().reverse().map(s=>E.get(s)).filter(Boolean);C==="notes"?e=[...new Set([...Object.keys(m.memo).map(Q),...j()])].filter(s=>m.memo[s]).map(s=>E.get(s)).filter(Boolean):C==="lines"?e=e.filter(s=>s.line):C==="extras"?e=e.filter(s=>s.extra):C==="hsk"&&(e=e.filter(s=>s.level)),D&&(e=e.filter(s=>MoonBook.fold([s.han,s.py,s.sense[0],m.memo[s.id]].join(" ")).includes(MoonBook.fold(D)))),$("#journal-rows").innerHTML=errors+e.slice(0,z).map(s=>'<div class="journal-row"><button class="read-entry" data-detail="'+s.id+'"><span><b lang="zh-CN">'+esc(s.han)+'</b><em lang="zh-Latn">'+esc(s.py)+"</em></span><span>"+esc(s.sense[0])+(m.memo[s.id]?"<small>"+icon("pencil-line")+esc(m.memo[s.id])+"</small>":"")+"</span><small>"+esc(tt(s))+(q(s.id)?" · "+gt(s.id):"")+"</small></button>"+dt(s.id,t("Lưu ","收藏 ")+s.han)+"</div>").join("")+(e.length>z?'<button class="more" data-more>'+t("Xem thêm","显示更多")+icon("chevron-down")+"</button>":"")+(e.length||errors?"":'<div class="journal-empty">'+(D?t("Chưa có kết quả.","没有匹配项。"):C==="notes"?t("Mở một thẻ để ghi chú.","打开卡片添加笔记。"):t("Chạm dấu trang trên thẻ từ hoặc lời thoại để lưu vào sổ.","点击词条或台词旁的书签即可收藏。"))+"</div>")}const Q=e=>/^\d+$/.test(e)?+e:e,it=window.visualViewport,pt=".journal-shelf input, #search";let vt=0,h=0,d=0;function x(){d=0;const e=document.activeElement;if(!e?.matches(pt))return;h!==innerWidth&&(h=innerWidth,vt=innerHeight);const s=it?.height||innerHeight,M=it?.offsetTop||0,n=Math.max(vt,innerHeight)-s>100;if(document.body.classList.toggle("search-keyboard",n),innerWidth>860&&!n)return;const l=Math.max(M,$(".topbar").getBoundingClientRect().bottom)+8;let L=M+s-8;n||(L=Math.min(L,$("#nav").getBoundingClientRect().top-8));const I=e.getBoundingClientRect(),B=Math.max(0,L-l-I.height);(I.top<l||I.bottom>L-Math.min(80,B/2))&&window.scrollBy({top:I.top-l-Math.min(56,B/3),behavior:"instant"})}function c(){!d&&document.activeElement?.matches(pt)&&(d=requestAnimationFrame(x))}document.addEventListener("focusin",e=>{e.target.matches(pt)&&(vt=innerHeight,h=innerWidth,c())}),document.addEventListener("focusout",e=>{e.target.matches(pt)&&document.body.classList.remove("search-keyboard")}),window.addEventListener("resize",c),it?.addEventListener("resize",c);function b(){if(route!=="so-tay")return;const e=j().length,s=H().length,needsReview=MoonBook.pending();i.innerHTML='<div class="journal-heading"><a class="journal-home" href="#top" aria-label="'+t("Về trang chủ","返回首页")+'">'+icon("arrow-left")+'</a><h2 id="journal-title">'+t("Sổ tay của mình","我的笔记")+'</h2><a class="more" data-add-word href="#kho-hsk">'+t("Thêm từ","添加词条")+icon("arrow-right")+"</a></div>"+studyWeek.report()+'<div data-recall-slot hidden></div><div class="journal-grid"><div class="journal-art"><span>'+t("HÔM NAY","今天")+"</span><h3>"+(!m.session&&!s&&needsReview.length?t(needsReview.length+" câu cần ôn",needsReview.length+" 道错题")+'</h3><a class="btn primary" href="nguyet-thu-hsk.html#'+(needsReview.length===1?'on-'+needsReview[0].i:'so-tay')+'">'+t("Ôn với Nguyệt Thú","和月宠复习")+icon("arrow-right")+"</a>":(m.session?t("Bài đang học","继续学习"):s?t(s+" thẻ cần ôn",s+" 张待复习"):e?t("Đã ôn xong","复习完成"):t("Thẻ đầu tiên","第一张卡片"))+'</h3><button class="btn primary" data-begin="'+(m.session?"resume":s?"due":"cards")+'">'+(m.session?t("Học tiếp","继续"):s?t("Ôn "+Math.min(5,s)+" thẻ","复习 "+Math.min(5,s)+" 张"):e?t("Ôn thêm","再练一次"):t("Thử 5 thẻ","试试五张卡"))+icon("arrow-right")+'</button>')+'</div><div class="journal-menu">'+[["cards","cards",t("Thẻ ghi nhớ","闪卡"),t("Lật thẻ, tự đánh giá","翻面与自评")],["cloze","pencil-line",t("Điền từ","选词填空"),t("Chọn từ trong câu","根据语境选词")],["listen","headphones",t("Luyện nghe","听力练习"),t("Chọn nghĩa, điền từ, chép câu","选义、填空、听写")]].map(([n,l,L,I])=>'<button data-begin="'+n+'">'+icon(l)+"<span>"+L+"<small>"+I+"</small></span>"+icon("chevron-right")+"</button>").join("")+'</div></div><div class="journal-tools">'+(m.last?'<button class="more last-place" data-continue>'+icon("circle-play")+"<span>"+t("Học tiếp · ","继续学习 · ")+esc(S())+"</span></button>":"")+'<div class="journal-shelf"><div role="group" aria-label="'+t("Phân loại","分类")+'">'+[["all",t("Đã lưu","收藏")+" "+e],["hsk","HSK"],["extras",t("Mở rộng","拓展")],["lines",t("Câu thoại","台词")],["notes",t("Ghi chú","笔记")]].map(([n,l])=>'<button data-scope="'+n+'" aria-pressed="'+(C===n)+'">'+l+"</button>").join("")+"</div><label>"+icon("search")+'<input type="search" enterkeyhint="search" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="'+t("Tìm trong sổ","搜索笔记")+'" placeholder="'+t("Tìm trong sổ","搜索笔记")+'" value="'+esc(D)+'"></label></div></div><div id="journal-rows"></div>'+(e?"":'<div class="journal-starters"><a href="#van-hoa" class="more">'+t("Chọn từ trong truyện","读故事选词")+icon("arrow-right")+"</a></div>")+'<p class="store-note">'+t("Tiến độ học, điểm quiz và Sổ tay được lưu trong trình duyệt này.","学习进度、小测成绩和笔记保存在此浏览器中。")+"</p>",studyWeek.bind(),document.dispatchEvent(new Event("journal-render"));const M=$("input",i);M.oninput=()=>{D=M.value,z=15,Y()},M.onkeydown=n=>{n.key==="Enter"&&!n.isComposing&&M.blur()},Y()}function S(){const e=m.last;return e.type==="word"?(E.get(e.id)?.han||"HSK")+" · #"+e.id:e.type==="story"?choose(episodes[e.ep].title)+" · "+(e.pos+1)+"/4":e.type==="lesson"?t("Câu chữ 把","把字句"):e.type==="trial"?t("Học thử","试学"):t("Lớp học","课程")}let resumeReview=false;
+function Y(){const errors=moonSection(C,D);let e=j().reverse().map(s=>E.get(s)).filter(Boolean);C==="notes"?e=[...new Set([...Object.keys(m.memo).map(Q),...j()])].filter(s=>m.memo[s]).map(s=>E.get(s)).filter(Boolean):C==="lines"?e=e.filter(s=>s.line):C==="extras"?e=e.filter(s=>s.extra):C==="hsk"&&(e=e.filter(s=>s.level)),D&&(e=e.filter(s=>MoonBook.fold([s.han,s.py,s.sense[0],m.memo[s.id]].join(" ")).includes(MoonBook.fold(D)))),$("#journal-rows").innerHTML=errors+e.slice(0,z).map(s=>'<div class="journal-row"><button class="read-entry" data-detail="'+s.id+'"><span><b lang="zh-CN">'+esc(s.han)+'</b><em lang="zh-Latn">'+esc(s.py)+"</em></span><span>"+esc(s.sense[0])+(m.memo[s.id]?"<small>"+icon("pencil-line")+esc(m.memo[s.id])+"</small>":"")+"</span><small>"+esc(tt(s))+(q(s.id)?" · "+gt(s.id):"")+"</small></button>"+dt(s.id,t("Lưu ","收藏 ")+s.han)+"</div>").join("")+(e.length>z?'<button class="more" data-more>'+t("Xem thêm","显示更多")+icon("chevron-down")+"</button>":"")+(e.length||errors?"":'<div class="journal-empty">'+(D?t("Chưa có kết quả.","没有匹配项。"):C==="notes"?t("Mở một thẻ để ghi chú.","打开卡片添加笔记。"):t("Chạm dấu trang trên thẻ từ hoặc lời thoại để lưu vào sổ.","点击词条或台词旁的书签即可收藏。"))+"</div>")}const Q=e=>/^\d+$/.test(e)?+e:e,it=window.visualViewport,pt=".journal-shelf input, #search";let vt=0,h=0,d=0;function x(){d=0;const e=document.activeElement;if(!e?.matches(pt))return;h!==innerWidth&&(h=innerWidth,vt=innerHeight);const s=it?.height||innerHeight,M=it?.offsetTop||0,n=Math.max(vt,innerHeight)-s>100;if(document.body.classList.toggle("search-keyboard",n),innerWidth>860&&!n)return;const l=Math.max(M,$(".topbar").getBoundingClientRect().bottom)+8;let L=M+s-8;n||(L=Math.min(L,$("#nav").getBoundingClientRect().top-8));const I=e.getBoundingClientRect(),B=Math.max(0,L-l-I.height);(I.top<l||I.bottom>L-Math.min(80,B/2))&&window.scrollBy({top:I.top-l-Math.min(56,B/3),behavior:"instant"})}function c(){!d&&document.activeElement?.matches(pt)&&(d=requestAnimationFrame(x))}document.addEventListener("focusin",e=>{e.target.matches(pt)&&(vt=innerHeight,h=innerWidth,c())}),document.addEventListener("focusout",e=>{e.target.matches(pt)&&document.body.classList.remove("search-keyboard")}),window.addEventListener("resize",c),it?.addEventListener("resize",c);function b(){if(route!=="so-tay")return;const e=j().length,s=H().length,needsReview=MoonBook.pending();i.innerHTML='<div class="journal-heading"><a class="journal-home" href="#top" aria-label="'+t("Về trang chủ","返回首页")+'">'+icon("arrow-left")+'</a><h2 id="journal-title">'+t("Sổ tay của mình","我的笔记")+'</h2><a class="more" data-add-word href="#kho-hsk">'+t("Thêm từ","添加词条")+icon("arrow-right")+"</a></div>"+studyWeek.report()+'<div data-recall-slot hidden></div><div class="journal-grid"><div class="journal-art"><span>'+t("HÔM NAY","今天")+"</span><h3>"+(!m.session&&!s&&needsReview.length?t(needsReview.length+" câu cần ôn",needsReview.length+" 道错题")+'</h3><a class="btn primary" href="nguyet-thu-hsk.html#'+(needsReview.length===1?'on-'+needsReview[0].i:'so-tay')+'">'+t("Ôn với Nguyệt Thú","和月宠复习")+icon("arrow-right")+"</a>":(m.session?t("Bài đang học","继续学习"):s?t(s+" thẻ cần ôn",s+" 张待复习"):e?t("Đã ôn xong","复习完成"):t("Thẻ đầu tiên","第一张卡片"))+'</h3><button class="btn primary" data-begin="'+(m.session?"resume":s?"due":"cards")+'">'+(m.session?t("Học tiếp","继续"):s?t("Ôn "+Math.min(5,s)+" thẻ","复习 "+Math.min(5,s)+" 张"):e?t("Ôn thêm","再练一次"):t("Thử 5 thẻ","试试五张卡"))+icon("arrow-right")+'</button>')+'</div><div class="journal-menu">'+[["cards","cards",t("Thẻ ghi nhớ","闪卡"),t("Lật thẻ, tự đánh giá","翻面与自评")],["cloze","pencil-line",t("Điền từ","选词填空"),t("Chọn từ trong câu","根据语境选词")],["listen","headphones",t("Luyện nghe","听力练习"),t("Chọn nghĩa, điền từ, chép câu","选义、填空、听写")]].map(([n,l,L,I])=>'<button data-begin="'+n+'">'+icon(l)+"<span>"+L+"<small>"+I+"</small></span>"+icon("chevron-right")+"</button>").join("")+'</div></div><div class="journal-tools">'+(m.last?'<button class="more last-place" data-continue>'+icon("circle-play")+"<span>"+t("Học tiếp · ","继续学习 · ")+esc(S())+"</span></button>":"")+'<div class="journal-shelf"><div role="group" aria-label="'+t("Phân loại","分类")+'">'+[["all",t("Đã lưu","收藏")+" "+e],["hsk","HSK"],["extras",t("Mở rộng","拓展")],["lines",t("Câu thoại","台词")],["notes",t("Ghi chú","笔记")]].map(([n,l])=>'<button data-scope="'+n+'" aria-pressed="'+(C===n)+'">'+l+"</button>").join("")+"</div><label>"+icon("search")+'<input type="search" enterkeyhint="search" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="'+t("Tìm trong sổ","搜索笔记")+'" placeholder="'+t("Tìm trong sổ","搜索笔记")+'" value="'+esc(D)+'"></label></div></div><div id="journal-rows"></div>'+(e?"":'<div class="journal-starters"><a href="#van-hoa" class="more">'+t("Chọn từ trong truyện","读故事选词")+icon("arrow-right")+"</a></div>")+'<p class="store-note">'+t("Tiến độ học, điểm quiz và Sổ tay được lưu trong trình duyệt này.","学习进度、小测成绩和笔记保存在此浏览器中。")+"</p>",studyWeek.bind(),document.dispatchEvent(new Event("journal-render"));const M=$("input",i);M.oninput=()=>{D=M.value;z=15;Y();clearTimeout(journalTimer);journalTimer=setTimeout(rememberJournal,160)},M.onkeydown=n=>{n.key==="Enter"&&!n.isComposing&&M.blur()},Y()}function S(){const e=m.last;return e.type==="word"?(E.get(e.id)?.han||"HSK")+" · #"+e.id:e.type==="story"?choose(episodes[e.ep].title)+" · "+(e.pos+1)+"/4":e.type==="lesson"?t("Câu chữ 把","把字句"):e.type==="trial"?t("Học thử","试学"):t("Lớp học","课程")}let resumeReview=false;
 $(".diary").addEventListener("click",e=>{
   if(!e.defaultPrevented&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)resumeReview=!!m.session;
 });
-async function _(){
+async function _(event){
  const resume=resumeReview;resumeReview=false;
  if(k(),route==="so-tay"){if(!E.has(1)&&(i.innerHTML='<p role="status">'+t("Đang mở sổ…","正在打开笔记…")+"</p>",!await G())){i.innerHTML='<button class="more" data-retry>'+t("Thử lại","重试")+"</button>";return}
  if(route!=="so-tay")return;
+ const list=event?.type!=="lune-language"&&history.state?.journalList;
+ if(list){C=list.scope;D=list.query;z=list.limit}
  b();
+ if(list?.top)requestAnimationFrame(()=>{
+   if(route==="so-tay")window.scrollTo({top:list.top,behavior:"instant"});
+ });
  // Wait for every view listener to invalidate older requests, even on a warm load.
  if(resume)queueMicrotask(()=>{
    if(route==="so-tay"&&m.session&&!workbook.open)f.start("resume")
  })
-}}i.onclick=e=>{const s=e.target.closest("button");if(!s)return;const M=s.dataset;M.retry!==void 0&&_(),M.scope&&(C=M.scope,z=15,$$("[data-scope]",i).forEach(n=>n.setAttribute("aria-pressed",String(n===s))),Y()),M.detail&&rt(Q(M.detail)),M.more!==void 0&&(z+=15,Y()),M.continue!==void 0&&K(),M.begin&&f.start(M.begin)},document.addEventListener("click",e=>{const s=e.target.closest("[data-keep]");if(!s)return;const M=Q(s.dataset.keep),n=u(M,s.dataset.origin);workbook.open&&$(".store-note",workbook)&&($(".store-note",workbook).hidden=n),$$('[data-keep="'+M+'"]').forEach(l=>l.setAttribute("aria-pressed",n)),workbook.open||b()}),workbook.addEventListener("close",()=>{k(),b()}),document.addEventListener("lune-view",_),document.addEventListener("lune-language",_);function U(){k(),!(workbook.open||route!=="so-tay"||!E.has(1))&&(document.activeElement?.matches(".journal-shelf input")?Y():i.contains(document.activeElement)||b())}function Z(){if(!W){Object.assign(m,a(F,{}));const e=w(),s=new Set(g);g.clear(),e.forEach(M=>g.add(M)),s.forEach(M=>{e.has(M)||y?.sync(M)}),e.forEach(M=>{s.has(M)||y?.sync(M)}),$$("[data-keep]").forEach(M=>M.setAttribute("aria-pressed",String(q(Q(M.dataset.keep)))))}}function p(){Z(),U();if(route==="so-tay"&&!workbook.open&&$("#journal-rows")&&i.contains(document.activeElement)&&!document.activeElement.matches(".journal-shelf input"))b()}window.addEventListener("pageshow",e=>{if(e.persisted)p()});window.addEventListener("storage",e=>{(e.key===F||e.key==="lune-words"||e.key===MoonBook.gameKey||e.key===null)&&p()}),document.addEventListener("visibilitychange",()=>{document.hidden||p()});const f={saved:g,db:m,recent,words:E,extras:N,lines:r,keys:j,due:H,flip:u,isKey:q,keyFor:J,register:nt,detail:rt,toggleButton:dt,marker:gt,findOrigin:ct,commit:O,home:k,notify:v,ready:G,resume:T,render:b,refresh:U,exitTo:at,pull:Z,attach(e){y=e,_()}};return f})(),hanSizeKey="duongyuyan-han-size";function refreshHanSize(){const a=document.documentElement.dataset.hanSize==="large";for(const i of $$("[data-han-toggle]"))i.setAttribute("aria-label",t("Chữ Hán lớn","大号汉字")),i.setAttribute("aria-pressed",String(a)),i.title=a?t("Cỡ chữ Hán mặc định","恢复原字号"):t("Phóng to chữ Hán","放大汉字")}function applyHanSize(a){document.documentElement.dataset.hanSize=a==="large"?"large":"normal",refreshHanSize(),document.dispatchEvent(new Event("han-size"))}let initialHanSize;try{initialHanSize=localStorage.getItem(hanSizeKey)}catch{}applyHanSize(initialHanSize),document.addEventListener("click",a=>{if(!a.target.closest("[data-han-toggle]"))return;const i=document.documentElement.dataset.hanSize==="large"?"normal":"large";try{localStorage.setItem(hanSizeKey,i)}catch{}applyHanSize(i)}),document.addEventListener("lune-language",refreshHanSize),window.addEventListener("storage",a=>{(a.key===hanSizeKey||a.key===null)&&applyHanSize(a.newValue)});function initStory(a){const i=$("#story"),N=$(".frame",i),w=$("#dialogue"),g=$("#aside-note"),F=$("#next-page"),m=$("#back-page"),E=$("#reread"),r=$("#ruby"),P=$("#gloss"),X=$("#bookshelf"),C=$("#progression"),z=$(".spread",i),D=$(".turn",i),copyPane=$(".reader-copy",i),y=new Map(Object.entries(storyExtra).map(([p,[f,e,s]])=>[p,{han:f,py:e,sense:[s]}])),v=p=>String(p).padStart(2,"0"),W=p=>t("Tập "+v(p+1),"第 "+v(p+1)+" 话"),O=["0 0","100% 0","0 100%","100% 100%"],q="lune-stories-v1";let j=1;const H="duongyuyan-rate";try{localStorage.getItem(H)==="0.8"&&(j=.8)}catch{}let J={};function st(){try{const p=JSON.parse(localStorage.getItem(q));p&&typeof p=="object"&&!Array.isArray(p)&&(J=p)}catch{}}st();let nt=-1,G,u=0,T=null,k=null,K=null,dt=!1,tt=!1;const ct=()=>u===G.pages.length-1,gt=()=>ct()&&k!==G.quiz.answer,et=()=>G.pages[u],ft=(p,f)=>Number.isInteger(f)&&f>=0&&f<p.pages.length?f:0;let rt=!1,previewing=false,restoringFrame=false;
+}}i.onclick=e=>{const s=e.target.closest("button");if(!s)return;const M=s.dataset;M.retry!==void 0&&_(),M.scope&&(C=M.scope,z=15,$$("[data-scope]",i).forEach(n=>n.setAttribute("aria-pressed",String(n===s))),Y()),M.detail&&rt(Q(M.detail)),M.more!==void 0&&(z+=15,Y()),(M.scope||M.more!==void 0)&&rememberJournal(),M.continue!==void 0&&K(),M.begin&&f.start(M.begin)},document.addEventListener("click",e=>{const s=e.target.closest("[data-keep]");if(!s)return;const M=Q(s.dataset.keep),n=u(M,s.dataset.origin);workbook.open&&$(".store-note",workbook)&&($(".store-note",workbook).hidden=n),$$('[data-keep="'+M+'"]').forEach(l=>l.setAttribute("aria-pressed",n)),workbook.open||b()}),workbook.addEventListener("close",()=>{k(),b()}),document.addEventListener("lune-view",_),document.addEventListener("lune-language",_);function U(){k(),!(workbook.open||route!=="so-tay"||!E.has(1))&&(document.activeElement?.matches(".journal-shelf input")?Y():i.contains(document.activeElement)||b())}function Z(){if(!W){Object.assign(m,a(F,{}));const e=w(),s=new Set(g);g.clear(),e.forEach(M=>g.add(M)),s.forEach(M=>{e.has(M)||y?.sync(M)}),e.forEach(M=>{s.has(M)||y?.sync(M)}),$$("[data-keep]").forEach(M=>M.setAttribute("aria-pressed",String(q(Q(M.dataset.keep)))))}}function p(){Z(),U();if(route==="so-tay"&&!workbook.open&&$("#journal-rows")&&i.contains(document.activeElement)&&!document.activeElement.matches(".journal-shelf input"))b()}window.addEventListener("pageshow",e=>{if(e.persisted)p()});window.addEventListener("storage",e=>{(e.key===F||e.key==="lune-words"||e.key===MoonBook.gameKey||e.key===null)&&p()}),document.addEventListener("visibilitychange",()=>{document.hidden||p()});const f={saved:g,db:m,recent,words:E,extras:N,lines:r,keys:j,due:H,flip:u,isKey:q,keyFor:J,register:nt,detail:rt,toggleButton:dt,marker:gt,findOrigin:ct,commit:O,home:k,notify:v,ready:G,resume:T,render:b,refresh:U,exitTo:at,pull:Z,attach(e){y=e,_()}};return f})(),hanSizeKey="duongyuyan-han-size";function refreshHanSize(){const a=document.documentElement.dataset.hanSize==="large";for(const i of $$("[data-han-toggle]"))i.setAttribute("aria-label",t("Chữ Hán lớn","大号汉字")),i.setAttribute("aria-pressed",String(a)),i.title=a?t("Cỡ chữ Hán mặc định","恢复原字号"):t("Phóng to chữ Hán","放大汉字")}function applyHanSize(a){document.documentElement.dataset.hanSize=a==="large"?"large":"normal",refreshHanSize(),document.dispatchEvent(new Event("han-size"))}let initialHanSize;try{initialHanSize=localStorage.getItem(hanSizeKey)}catch{}applyHanSize(initialHanSize),document.addEventListener("click",a=>{if(!a.target.closest("[data-han-toggle]"))return;const i=document.documentElement.dataset.hanSize==="large"?"normal":"large";try{localStorage.setItem(hanSizeKey,i)}catch{}applyHanSize(i)}),document.addEventListener("lune-language",refreshHanSize),window.addEventListener("storage",a=>{(a.key===hanSizeKey||a.key===null)&&applyHanSize(a.newValue)});function initStory(a){const i=$("#story"),N=$(".frame",i),w=$("#dialogue"),g=$("#aside-note"),F=$("#next-page"),m=$("#back-page"),E=$("#reread"),r=$("#ruby"),P=$("#gloss"),X=$("#bookshelf"),C=$("#progression"),z=$(".spread",i),D=$(".turn",i),copyPane=$(".reader-copy",i),y=new Map(Object.entries(storyExtra).map(([p,[f,e,s]])=>[p,{han:f,py:e,sense:[s]}])),v=p=>String(p).padStart(2,"0"),W=p=>t("Tập "+v(p+1),"第 "+v(p+1)+" 话"),O=["0 0","100% 0","0 100%","100% 100%"],q="lune-stories-v1";let j=1;const H="duongyuyan-rate";try{localStorage.getItem(H)==="0.8"&&(j=.8)}catch{}let J={};function st(){try{const p=JSON.parse(localStorage.getItem(q));p&&typeof p=="object"&&!Array.isArray(p)&&(J=p)}catch{}}st();let nt=-1,G,u=0,T=null,k=null,K=null,dt=!1,tt=!1;const ct=()=>u===G.pages.length-1,gt=()=>ct()&&k!==G.quiz.answer,et=()=>G.pages[u],ft=(p,f)=>Number.isInteger(f)&&f>=0&&f<p.pages.length?f:0;let rt=!1,previewing=false,restoringFrame=false;
 // Keep the current frame on this history entry. The bookshelf can restart a
 // completed story without changing what Back, Forward or Reload should display.
 function rememberFrame(){
@@ -1673,7 +1739,20 @@ if(previewing){
   history.replaceState(null,"",location.href);
   previewing=false;
 }
-if(p>0&&ct()){at(!0),location.hash=episodes[nt+1]?.slug||"van-hoa";return}stopSpeech();const e=b,s=S?.crop||N.style.backgroundPosition;if(Z(),u=f?0:u+p,f&&(k=null),T=null,at(),d(),!reduced.matches&&typeof N.animate=="function"){const M=_(s,p),n=M.animate([{transform:U(p,e)},{transform:U(p,1)}],{duration:Math.max(120,330*(1-e)),easing:"cubic-bezier(.24,.65,.32,1)",fill:"forwards"});n.onfinish=()=>M.remove()}(gt()?$("[data-answer]",w):p<0&&u?m:F).focus({preventScroll:!0}),scrollY>0&&window.scrollTo({top:0,behavior:"instant"})}F.onclick=()=>x(1),m.onclick=()=>x(-1),E.onclick=()=>x(-1,!0),w.onclick=p=>{const f=p.target.closest("button");if(!(!f||!dt)){if(f.classList.contains("voice-speed")){j=j===1?.8:1,f.textContent=j+"×",f.setAttribute("aria-label",j+"× · "+t("Đổi tốc độ nghe","切换语速")),f.setAttribute("aria-pressed",String(j!==1));try{localStorage.setItem(H,String(j))}catch{}activeSpeech?.btn===w.querySelector(".hear-line")&&(studentAudio.playbackRate=j)}if(f.classList.contains("hear-line")&&pronounce($(".cn-line",w).textContent,f,$(".speech-note",w),"zh-CN",et().audio,j),f.hasAttribute("data-at")){const e=Number(f.dataset.at);T=T===e?null:e,it(),pt()}f.hasAttribute("data-answer")&&(k=Number(f.dataset.answer),at(),d(),(gt()?$(`[data-answer="${k}"]`,w):$(".hear-line",w)).focus({preventScroll:!0}))}};function c(){$('[data-at="'+T+'"]',w)?.focus({preventScroll:!0}),T=null,it(),copyPane.scrollTop=0}g.onclick=p=>{p.target.closest(".episode-review")&&journal.start("episode",nt),p.target.closest(".story-save")&&(journal.flip(journal.keyFor(et().words[T]),"q-"+nt+"-"+u),it(),$(".story-save",g).focus({preventScroll:!0}),pt()),p.target.closest(".story-clear")&&c()},document.addEventListener("keydown",p=>{i.hidden||!dt||panel.open||drawer.open||workbook.open||p.metaKey||p.ctrlKey||p.altKey||p.isComposing||p.repeat||(p.key==="ArrowRight"&&!ct()&&x(1),p.key==="ArrowLeft"&&x(-1),p.key==="Escape"&&(T!==null?c():location.hash="van-hoa"))});let b=0,S=null;function _(p,f){const e=document.createElement("span");return e.className="paper"+(f<0?" backward":""),e.setAttribute("aria-hidden","true"),e.style.backgroundPosition=p,N.replaceChildren(e),e}function U(p,f){return"perspective(1250px) rotateY("+p*f*91+"deg)"}function Z(){S&&(N.style.backgroundPosition=S.crop),N.replaceChildren(),S=K=null,b=0}z.onpointerdown=p=>{Z(),!(!p.isPrimary||p.button!==0||p.target.closest("a,button")||!dt)&&(K={id:p.pointerId,x:p.clientX,y:p.clientY},z.setPointerCapture(p.pointerId))},z.onpointermove=p=>{if(!K||p.pointerId!==K.id||reduced.matches)return;const f=p.clientX-K.x,e=p.clientY-K.y,s=f<0?1:-1;if(S&&S.dir!==s&&(N.style.backgroundPosition=S.crop,S.paper.remove(),S=null,b=0),!S){if(Math.abs(f)<10||Math.abs(f)<Math.abs(e)*1.5||u+s<0||u+s>=G.pages.length)return;const M=N.style.backgroundPosition;S={dir:s,crop:M,paper:_(M,s)},N.style.backgroundPosition=O[u+s]}b=Math.min(.94,Math.abs(f)/N.clientWidth),S.paper.style.transform=U(s,b)},z.onpointercancel=Z,z.onpointerup=p=>{if(!K||K.id!==p.pointerId)return;const f=p.clientX-K.x,e=p.clientY-K.y;Math.abs(f)>=40&&Math.abs(f)>1.5*Math.abs(e)&&(f>0||!ct())?x(f>0?-1:1):Z()},document.addEventListener("lune-view",Q),window.addEventListener("storage",p=>{if(p.key===q&&(st(),route==="van-hoa"&&lt()),!i.hidden&&T!==null&&(p.key==="lune-words"||p.key==="duong-study-v1")){const f=$(".story-save",g);if(f){const e=journal.isKey(journal.keyFor(et().words[T]));f.setAttribute("aria-pressed",String(e)),$("span",f).textContent=e?t("Đã lưu","已收藏"):t("Lưu","收藏")}}}),document.addEventListener("lune-language",()=>{!i.hidden&&dt&&d(false),route==="van-hoa"&&lt()}),Y(),Q()}const vocab=(()=>{const a=$("#search"),i=$("#results"),N=$("#pages"),w=$("#page-number"),g=journal.saved,F=$(".saved-filter");let m=!1;a.addEventListener("keydown",n=>{n.key==="Enter"&&!n.isComposing&&a.blur()});const r={level:0,topic:"all",view:"cards",page:1,index:0,tab:0,visible:!0};let P=[],X=[],C=!1,z=1,D=null,y=0;const v=JSON.parse($("#story-words")?.textContent||"{}"),W=$$("[data-lookup]");let drawerWords=null;const q=()=>drawerWords?.list??X,j=()=>r.view==="cards"?6:24,H=n=>n.toLowerCase().normalize("NFC").replace(/[\s'’·-]/gu,""),J=n=>H(n).normalize("NFD").replace(new RegExp("\\p{M}","gu"),"").replaceAll("đ","d"),st=n=>$('[data-topic="'+n+'"]').textContent,nt=new Set(["还","长","得","只","地","过","了","着","干","行","为","的","差","觉","教","种","更"]),G=n=>"#"+String(n.id).padStart(3,"0"),u=n=>n.toLocaleString(t("vi-VN","zh-CN")),T=n=>`<span class="tags"><span class="badge lv${n.level}">HSK ${n.level}</span><span class="topic">${st(n.topic)}</span><span class="source-no">${G(n)}</span></span>`,k=n=>esc(n.han)+(n.entry?`<sub>${n.entry.slice(-1)}</sub>`:""),K=(n,l)=>`<div class="word-tile">${`<button class="card word" data-entry="${l}" aria-haspopup="dialog">
+if(p>0&&ct()){at(!0),location.hash=episodes[nt+1]?.slug||"van-hoa";return}stopSpeech();const e=b,s=S?.crop||N.style.backgroundPosition;if(Z(),u=f?0:u+p,f&&(k=null),T=null,at(),d(),!reduced.matches&&typeof N.animate=="function"){const M=_(s,p),n=M.animate([{transform:U(p,e)},{transform:U(p,1)}],{duration:Math.max(120,330*(1-e)),easing:"cubic-bezier(.24,.65,.32,1)",fill:"forwards"});n.onfinish=()=>M.remove()}(gt()?$("[data-answer]",w):p<0&&u?m:F).focus({preventScroll:!0}),scrollY>0&&window.scrollTo({top:0,behavior:"instant"})}F.onclick=()=>x(1),m.onclick=()=>x(-1),E.onclick=()=>x(-1,!0),w.onclick=p=>{const f=p.target.closest("button");if(!(!f||!dt)){if(f.classList.contains("voice-speed")){j=j===1?.8:1,f.textContent=j+"×",f.setAttribute("aria-label",j+"× · "+t("Đổi tốc độ nghe","切换语速")),f.setAttribute("aria-pressed",String(j!==1));try{localStorage.setItem(H,String(j))}catch{}activeSpeech?.btn===w.querySelector(".hear-line")&&(studentAudio.playbackRate=j)}if(f.classList.contains("hear-line")&&pronounce($(".cn-line",w).textContent,f,$(".speech-note",w),"zh-CN",et().audio,j),f.hasAttribute("data-at")){const e=Number(f.dataset.at);T=T===e?null:e,it(),pt()}if(f.hasAttribute("data-answer")){
+  k=Number(f.dataset.answer);
+  at();
+  d();
+  const target=gt()?$(`[data-answer="${k}"]`,w):$(".hear-line",w);
+  target.focus({preventScroll:true});
+  // Only a newly solved quiz can displace the next-episode controls.
+  // Short landscape readers already keep them outside the scrolling copy.
+  if(!gt())requestAnimationFrame(()=>{
+    if(!target.isConnected||i.hidden||T!==null||copyPane.clientHeight||location.hash!=="#"+G.slug)return;
+    const overflow=D.getBoundingClientRect().bottom-innerHeight;
+    if(overflow>0)window.scrollBy({top:Math.ceil(overflow),behavior:reduced.matches?"instant":"smooth"});
+  });
+}}};function c(){$('[data-at="'+T+'"]',w)?.focus({preventScroll:!0}),T=null,it(),copyPane.scrollTop=0}g.onclick=p=>{p.target.closest(".episode-review")&&journal.start("episode",nt),p.target.closest(".story-save")&&(journal.flip(journal.keyFor(et().words[T]),"q-"+nt+"-"+u),it(),$(".story-save",g).focus({preventScroll:!0}),pt()),p.target.closest(".story-clear")&&c()},document.addEventListener("keydown",p=>{i.hidden||!dt||panel.open||drawer.open||workbook.open||p.metaKey||p.ctrlKey||p.altKey||p.isComposing||p.repeat||(p.key==="ArrowRight"&&!ct()&&x(1),p.key==="ArrowLeft"&&x(-1),p.key==="Escape"&&(T!==null?c():location.hash="van-hoa"))});let b=0,S=null;function _(p,f){const e=document.createElement("span");return e.className="paper"+(f<0?" backward":""),e.setAttribute("aria-hidden","true"),e.style.backgroundPosition=p,N.replaceChildren(e),e}function U(p,f){return"perspective(1250px) rotateY("+p*f*91+"deg)"}function Z(){S&&(N.style.backgroundPosition=S.crop),N.replaceChildren(),S=K=null,b=0}z.onpointerdown=p=>{Z(),!(!p.isPrimary||p.button!==0||p.target.closest("a,button")||!dt)&&(K={id:p.pointerId,x:p.clientX,y:p.clientY},z.setPointerCapture(p.pointerId))},z.onpointermove=p=>{if(!K||p.pointerId!==K.id||reduced.matches)return;const f=p.clientX-K.x,e=p.clientY-K.y,s=f<0?1:-1;if(S&&S.dir!==s&&(N.style.backgroundPosition=S.crop,S.paper.remove(),S=null,b=0),!S){if(Math.abs(f)<10||Math.abs(f)<Math.abs(e)*1.5||u+s<0||u+s>=G.pages.length)return;const M=N.style.backgroundPosition;S={dir:s,crop:M,paper:_(M,s)},N.style.backgroundPosition=O[u+s]}b=Math.min(.94,Math.abs(f)/N.clientWidth),S.paper.style.transform=U(s,b)},z.onpointercancel=Z,z.onpointerup=p=>{if(!K||K.id!==p.pointerId)return;const f=p.clientX-K.x,e=p.clientY-K.y;Math.abs(f)>=40&&Math.abs(f)>1.5*Math.abs(e)&&(f>0||!ct())?x(f>0?-1:1):Z()},document.addEventListener("lune-view",Q),window.addEventListener("storage",p=>{if(p.key===q&&(st(),route==="van-hoa"&&lt()),!i.hidden&&T!==null&&(p.key==="lune-words"||p.key==="duong-study-v1")){const f=$(".story-save",g);if(f){const e=journal.isKey(journal.keyFor(et().words[T]));f.setAttribute("aria-pressed",String(e)),$("span",f).textContent=e?t("Đã lưu","已收藏"):t("Lưu","收藏")}}}),document.addEventListener("lune-language",()=>{!i.hidden&&dt&&d(false),route==="van-hoa"&&lt()}),Y(),Q()}const vocab=(()=>{const a=$("#search"),i=$("#results"),N=$("#pages"),w=$("#page-number"),g=journal.saved,F=$(".saved-filter");let m=!1;a.addEventListener("keydown",n=>{n.key==="Enter"&&!n.isComposing&&a.blur()});const r={level:0,topic:"all",view:"cards",page:1,index:0,tab:0,visible:!0};let P=[],X=[],C=!1,z=1,D=null,y=0;const v=JSON.parse($("#story-words")?.textContent||"{}"),W=$$("[data-lookup]");let drawerWords=null;const q=()=>drawerWords?.list??X,j=()=>r.view==="cards"?6:24,H=n=>n.toLowerCase().normalize("NFC").replace(/[\s'’·-]/gu,""),J=n=>H(n).normalize("NFD").replace(new RegExp("\\p{M}","gu"),"").replaceAll("đ","d"),st=n=>$('[data-topic="'+n+'"]').textContent,nt=new Set(["还","长","得","只","地","过","了","着","干","行","为","的","差","觉","教","种","更"]),G=n=>"#"+String(n.id).padStart(3,"0"),u=n=>n.toLocaleString(t("vi-VN","zh-CN")),T=n=>`<span class="tags"><span class="badge lv${n.level}">HSK ${n.level}</span><span class="topic">${st(n.topic)}</span><span class="source-no">${G(n)}</span></span>`,k=n=>esc(n.han)+(n.entry?`<sub>${n.entry.slice(-1)}</sub>`:""),K=(n,l)=>`<div class="word-tile">${`<button class="card word" data-entry="${l}" aria-haspopup="dialog">
     ${T(n)}
     <span class="hanzi${n.han.length>=4?" long-term":""}" lang="zh-CN">${k(n)}</span>
     <span class="pinyin" lang="zh-Latn">${esc(n.py)}</span>
@@ -1760,13 +1839,14 @@ function rememberDrawer(){
 }
 function showWord(restoring=false){
   if(!restoring)rememberList();
-  show(drawer,restoring);
+  show(drawer,restoring,history.state?.journalList?{journalList:history.state.journalList}:undefined);
   if(!restoring)rememberDrawer();
 }
 function Q(){
   clearTimeout(scrollTimer);
   y++;
-  const state=history.state,saved=state?.sheet==="drawer"&&state.word;
+  const state=history.state,memo=isMemo(state);
+  const saved=(state?.sheet==="drawer"||memo)&&state.word;
   if(onShelf()){
     const hsk=state?.hsk;
     if(hsk){
@@ -1786,12 +1866,25 @@ function Q(){
       }));
     }
   }
-  if(saved)p(saved.id,saved);
+  // Rebuild the list, then the optional word card, then the note. A slow
+  // vocabulary request must not reopen a note after the user has left it.
+  if(!memo&&!saved)return;
+  const pending=saved&&needsCard(saved)?p(saved.id,saved):e();
+  if(memo)Promise.resolve(pending).then(()=>{
+    const current=history.state;
+    if(!isMemo(current)||current.memoKey!==state.memoKey||location.hash!=="#"+route)return;
+    if(saved&&(!drawer.open||drawer.classList.contains("closing")))return;
+    if(!workbook.open||workbook.classList.contains("closing"))journal.detail(state.memoKey,true);
+  });
 }
-// A drawer has its own history entry but the URL stays on the same shelf.
+function needsCard(word){
+  return !drawer.open||drawer.classList.contains("closing")||word.id!==q()[r.index]?.id||
+    word.tab!==r.tab||word.visible!==r.visible;
+}
+// These history entries share a URL. Back closes one layer, Forward restores it.
 window.addEventListener("popstate",event=>{
-  if(event.state?.sheet==="drawer"&&event.state.word&&location.hash==="#"+route&&
-    (!drawer.open||drawer.classList.contains("closing")))Q();
+  if(location.hash!=="#"+route)return;
+  if(isMemo(event.state)||(event.state?.sheet==="drawer"&&event.state.word&&needsCard(event.state.word)))Q();
 });
 document.addEventListener("lune-view",Q),Q(),a.addEventListener("input",()=>{r.page=1,et()}),document.addEventListener("lune-language",et),W.forEach(n=>n.addEventListener("click",async()=>{const l=++y;if(n.setAttribute("aria-busy","true"),await e(),n.removeAttribute("aria-busy"),l!==y||!n.getClientRects().length||n.closest(".closing"))return;if(C){afterPanelClose(()=>{location.hash="kho-hsk"});return}const L=$$("[data-lookup]",n.closest(".sketch,.lexicon")||document),I=L.indexOf(n);drawerWords={list:L.map(B=>P[Number(B.dataset.lookup)-1].w)},Object.assign(r,{index:I,tab:n.closest(".collection")?2:0,visible:!0}),b(),showWord()})),i.addEventListener("click",n=>{if(n.target.closest("#reset"))return C?e():Y();const l=n.target.closest("[data-save]");if(l){const I=Number(l.dataset.save),B=X.findIndex(V=>V.id===I);U(l,I),m&&(et(),($('[data-entry="'+Math.min(B,X.length-1)+'"]',i)||F).focus({preventScroll:!0}));return}const L=n.target.closest("[data-entry]");L&&X[Number(L.dataset.entry)]&&(drawerWords=m?{list:X.slice(),saved:!0}:null,Object.assign(r,{index:Number(L.dataset.entry),tab:r.topic==="culture"?2:0,visible:!0}),b(),showWord())}),drawer.addEventListener("close",()=>{
   if(drawer.open)return;
