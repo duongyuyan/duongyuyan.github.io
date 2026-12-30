@@ -433,6 +433,13 @@ mark{background:#f9dfab;color:#7d351c;border-radius:6px;padding:0 4px}
 .compact-review .feedback{padding-block:6px;line-height:1.4}
 .compact-review .feedback p:first-of-type{display:inline}
 .compact-review .feedback p:first-of-type::before{content:" · "}
+/* The answer has been locked. Share one line for the word and its reading
+   rather than scrolling the word behind the drawer title on short screens. */
+@media(max-height:570px){
+ .compact-review .prompt:not(.sentence){font-size:28px;line-height:1.25}
+ .compact-review .prompt .reading{display:inline-block;margin-left:12px;font-size:16px;vertical-align:middle}
+ .compact-review .prompt b{font-size:25px}
+}
 @media(max-height:710px) and (orientation:portrait){
  #sheet[data-screen=question] .head{padding-block:6px 8px}
  #sheet[data-screen=question] #content{padding-block:9px 12px}
@@ -717,7 +724,7 @@ mark{color:#822f53;background:#fbe5ec}.blank{border-color:var(--rose)}
 .topbar{--ink:#1c2843;--sans:"Inter Variable","Site SC",system-ui,sans-serif;
   background:#f8f8fa;display:block;padding:var(--top) 0 0;color:var(--ink);-webkit-font-smoothing:antialiased}
 .topbar h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-.topbar .bar-inner{width:min(1440px,100% - max(var(--gutter),env(safe-area-inset-left)) - max(var(--gutter),env(safe-area-inset-right)));margin:auto;height:var(--bar);display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.topbar .bar-inner{width:min(1440px,100% - 2 * max(var(--gutter),env(safe-area-inset-left),env(safe-area-inset-right)));margin:auto;height:var(--bar);display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
 .topbar .brand{gap:clamp(2px,5vw - 14px,7px);width:fit-content}
 .topbar .brand img{display:block;width:auto;height:48px}
 .topbar .wordmark{display:block;font:650 23px/1.15 var(--serif);letter-spacing:-.024em}
@@ -747,6 +754,17 @@ html[lang=zh-CN] .topbar :is(#links a,.book){letter-spacing:.015em}
  .topbar #links{gap:2.4vw}
 }
 @media(max-width:1080px){:root{--gutter:3.55vw;--bar:74px}}
+@media(min-width:861px){
+ .topbar .bar-inner{container-type:inline-size}
+ @container (max-width:800px){
+  .topbar .brand img{height:42px}
+  .topbar .brand .wordmark{font-size:19px}
+  .topbar #links{gap:14px}
+  .topbar #links a{font-size:13px}
+  .topbar .tools{gap:8px}
+  .topbar .book{padding-inline:14px;font-size:13px}
+ }
+}
 @media(max-width:860px){
  :root{--bar:68px}
  .topbar .bar-inner{display:flex}
@@ -885,7 +903,6 @@ html[lang=zh-CN] .topbar :is(#links a,.book){letter-spacing:.015em}
   for(const b of header.querySelectorAll('[data-lang]'))b.addEventListener('click',()=>language(b.dataset.lang,true));
   window.addEventListener('storage',e=>{if(e.key===key||e.key===null)restore()});
   window.addEventListener('pageshow',e=>{if(e.persisted)restore()});
-  matchMedia('(min-width:861px)').addEventListener?.('change',()=>header.querySelector('#menu').setAttribute('aria-expanded','false'));
 })();
 </script>
   <section class="hud" aria-label="Chỉ số linh thú" data-game-aria="伙伴状态">
@@ -2379,11 +2396,15 @@ function rememberSheet(id){
   try{
     const old=history.state;
     if(old?.moonSheet===screen&&old.retry===retry)return;
-    if(old?.moonSheet)history.replaceState({moonSheet:screen,retry},'');
+    if(old?.moonSheet||old?.moonMenu)history.replaceState({moonSheet:screen,retry},'');
     else history.pushState({moonSheet:screen,retry},'');
   }catch{} // Local copies can still use the drawer without the History API.
 }
 function restoreSheet(){
+  const open=!!history.state?.moonMenu;
+  menu.setAttribute('aria-expanded',String(open));
+  if(open&&wideBar.matches)closeMenu();
+  if(!open&&$('#links').contains(document.activeElement))menu.focus({preventScroll:true});
   const screen=history.state?.moonSheet;
   if(!screen){hidePanel();return}
   if(panel.open)return;
@@ -2412,6 +2433,7 @@ function openPage(id,title,over,body,back=null,retain=false){
   panel.dataset.screen=id;
   if(!panel.open){
     quickRun=null;resetFlip();$('#saveTip').hidden=true;
+    menu.setAttribute('aria-expanded','false');
     panel.showModal();sound.play('open');
   }
   rememberSheet(id);
@@ -2895,11 +2917,21 @@ function question(){
 // Keep the answer, explanation and next action together after rotation.
 function fitFeedback(){
   if(!panel.open||current!=='question'||!$('#quiz-feedback'))return;
+  const meter=$('.q-progress');
+  $('#overline .count')?.remove();
+  meter.hidden=false;
   content.classList.remove('compact-review');
-  if(content.scrollHeight-content.clientHeight>$('.q-progress').offsetHeight){
-    content.classList.add('compact-review');
+  if(content.scrollHeight>content.clientHeight)content.classList.add('compact-review');
+  // On the smallest screens put the counter beside the level instead of
+  // scrolling either the progress line or the question behind the header.
+  if(content.scrollHeight>content.clientHeight){
+    const count=document.createElement('span');
+    count.className='count';
+    count.textContent=' · '+meter.lastElementChild.textContent;
+    $('#overline').append(count);
+    meter.hidden=true;
   }
-  content.scrollTop=content.scrollHeight-content.clientHeight;
+  content.scrollTop=0;
 }
 // Local study activity is separate from pet visits, portable saves and the
 // notebook's due dates. Only a submitted answer or pair counts as practice.
@@ -3092,9 +3124,18 @@ function cuddle(){
     say(...line,3000);
   }
 }
-const menu=$('#menu');
-function closeMenu(){menu.setAttribute('aria-expanded','false')}
-menu.onclick=()=>menu.setAttribute('aria-expanded',menu.getAttribute('aria-expanded')!=='true'?'true':'false');
+const menu=$('#menu'),wideBar=matchMedia('(min-width:861px)');
+function closeMenu(){
+  if(menu.getAttribute('aria-expanded')!=='true')return;
+  menu.setAttribute('aria-expanded','false');
+  if(history.state?.moonMenu)history.back();
+}
+menu.onclick=()=>{
+  if(menu.getAttribute('aria-expanded')==='true')return closeMenu();
+  try{history.pushState({moonMenu:true},'')}catch{}
+  menu.setAttribute('aria-expanded','true');
+};
+wideBar.addEventListener?.('change',e=>{if(e.matches)closeMenu()});
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){closeMenu();menu.focus()}
   if(e.key==='Enter'||e.key===' ')sound.unlock();
@@ -3127,13 +3168,22 @@ for(const event of ['pointercancel','lostpointercapture']){
 }
 petButton.onclick=e=>{if(!e.detail||!window.PointerEvent)cuddle()};
 document.addEventListener('click',e=>{
-  if(!menu.contains(e.target))closeMenu();
-  if(navigator.onLine===false && e.target.closest('a[href^="./#"],a[href^="https://duongyuyan.github.io/"]')
-     && !offlineNavAvailable()){
+  const link=e.target.closest('a[href^="./#"],a[href^="https://duongyuyan.github.io/"]');
+  if(navigator.onLine===false&&link&&!offlineNavAvailable()){
     e.preventDefault();
+    closeMenu();
     notice(ui("Cần kết nối mạng để mở trang DuongYuyan. Bạn vẫn có thể chơi ở đây.","访问 DuongYuyan 需要网络连接。你可以在这里继续游戏。"));
     return;
   }
+  // A destination or a drawer takes over the menu's entry. One Back
+  // always returns to the unobstructed courtyard.
+  if(link&&history.state?.moonMenu&&!e.defaultPrevented&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){
+    e.preventDefault();
+    menu.setAttribute('aria-expanded','false');
+    location.replace(link.href);
+    return;
+  }
+  if(!menu.contains(e.target)&&!e.target.closest('[data-do]'))closeMenu();
   const b=e.target.closest('[data-do]');if(!b||b.disabled||!b.isConnected)return;
   if(panel.open&&!panel.contains(b))return;
   const cmd=b.dataset.do;
@@ -3141,8 +3191,9 @@ document.addEventListener('click',e=>{
   else if(cmd==='theme'){state.sun=!state.sun;save();scene.animate('theme');sound.play('theme');say('',state.sun?ui("Sớm Mai","晨光"):ui("Đêm Trăng","月夜"),1500)}
   else if(cmd==='dismiss')dismiss();
   else dispatch(cmd,b);
+  if(!panel.open)closeMenu();
 });
-document.addEventListener('focusin',e=>{if(!e.target.closest('header'))closeMenu()});
+document.addEventListener('focusin',e=>{if(!e.target.closest('header')&&e.target.matches(':focus-visible'))closeMenu()});
 async function launch(){
   age();updateHUD();
   await scene.init();save();offerSave();
