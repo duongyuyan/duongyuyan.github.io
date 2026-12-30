@@ -2371,6 +2371,37 @@ function fitDrawer(){
 }
 viewport?.addEventListener('resize',fitDrawer);
 viewport?.addEventListener('scroll',fitDrawer);
+// One history entry for the whole drawer, regardless of how many answers,
+// retries or screen changes it contains. Never put a save or backup in it.
+function rememberSheet(id){
+  const screen=quickRun?'retry':id;
+  const retry=quickRun?.ids[0];
+  try{
+    const old=history.state;
+    if(old?.moonSheet===screen&&old.retry===retry)return;
+    if(old?.moonSheet)history.replaceState({moonSheet:screen,retry},'');
+    else history.pushState({moonSheet:screen,retry},'');
+  }catch{} // Local copies can still use the drawer without the History API.
+}
+function restoreSheet(){
+  const screen=history.state?.moonSheet;
+  if(!screen){hidePanel();return}
+  if(panel.open)return;
+  // Forward only redraws existing progress, never replaying an action.
+  const retry=history.state.retry;
+  const pages={
+    study,question:resume,match:resume,replace:study,
+    result:()=>lastResult?showResult(lastResult.r,lastResult.unlockedNow,true):study(),
+    notes,saved:savedCards,retry:()=>{
+      notes();
+      if(lastRetry?.ids[0]===retry&&lastRetry.pet===state.pet){quickRun=lastRetry;question()}
+      else quickRetry(retry);
+    },
+    pets:selectPet,health,streak,feed:()=>inventory(false),shop:()=>inventory(true),
+    backup,preview:()=>backup('import')
+  };
+  if(Object.hasOwn(pages,screen))pages[screen]();
+}
 function openPage(id,title,over,body,back=null,retain=false){
   const before=content.scrollTop;
   current=id;goBack=back;
@@ -2383,6 +2414,7 @@ function openPage(id,title,over,body,back=null,retain=false){
     quickRun=null;resetFlip();$('#saveTip').hidden=true;
     panel.showModal();sound.play('open');
   }
+  rememberSheet(id);
   fitDrawer();
   $('#heading').focus({preventScroll:true});
   content.scrollTop=retain?before:0;
@@ -2405,7 +2437,10 @@ function onShade(e){const b=panel.getBoundingClientRect();return e.clientX<b.lef
 panel.addEventListener('pointerdown',e=>{outside=onShade(e)});
 panel.addEventListener('click',e=>{if(outside&&onShade(e))hidePanel();outside=false});
 panel.addEventListener('close',()=>{
-  if(panel.open)return;
+  // Back → Forward → Escape can queue two native close events in one frame.
+  if(panel.open||!current)return;
+  // Back already consumed the entry. Close, Escape and backdrop taps consume it here.
+  if(history.state?.moonSheet)history.back();
   fitDrawer();resetFlip();quickRun=null;outside=false;current='';goBack=null;content.replaceChildren();imported=null;revealGrowth();
 });
 function selectPet(){
@@ -2546,7 +2581,7 @@ let firstTile=null,resetTile=0,locked=false,translateAfterFlip=false;
 function resetFlip(){clearTimeout(resetTile);firstTile=null;locked=false;translateAfterFlip=false}
 // A one-word retry is temporary. Its rewards and notebook changes persist,
 // while the main quiz (including a half-finished match board) stays resumable.
-let quickRun=null;
+let quickRun=null,lastRetry=null;
 // The two pages share bookmark keys. Never write the game save to the study
 // database, or clear a personal note when a quiz answer becomes correct.
 const bookText=(vi,zh)=>document.documentElement.lang.startsWith('zh')?zh:vi;
@@ -2728,6 +2763,7 @@ function quickRetry(id){
   const grammar=state.grammarMissed.includes(id);
   quickRun={mode:grammar?1:0,review:true,pet:state.pet,ids:[id],at:0,turn:0,score:0,coins:0,gain:0,chosen:-1,
     answers:[grammar?shuffle([0,1,2]):vocabularyOptions(id)]};
+  lastRetry=quickRun; // Forward can show the same feedback without a second reward.
   question();
 }
 function study(){
@@ -2865,12 +2901,33 @@ function fitFeedback(){
   }
   content.scrollTop=content.scrollHeight-content.clientHeight;
 }
+// Local study activity is separate from pet visits, portable saves and the
+// notebook's due dates. Only a submitted answer or pair counts as practice.
+function recordPractice(...ids){
+  try{
+    const key='duongyuyan-moon-week-v1',today=dayNo();
+    let log;
+    try{log=JSON.parse(localStorage.getItem(key))}catch{}
+    const week={};
+    for(let day=today-6;day<=today;day++){
+      const entry=log?.[day];
+      if(!integer(entry?.turns,1)||!Array.isArray(entry.words))continue;
+      const words=entry.words.filter(k=>MoonBook.byKey.has(k));
+      if(words.length)week[day]={turns:entry.turns,words};
+    }
+    const entry=week[today]??={turns:0,words:[]};
+    entry.turns=Math.min(entry.turns+1,99999999);
+    entry.words=[...new Set([...entry.words,...ids.map(MoonBook.key)])];
+    localStorage.setItem(key,JSON.stringify(week));
+  }catch{} // The game remains playable when storage is unavailable.
+}
 function answer(index){
   const r=quickRun||state.run;if(!r||r.mode===2||r.chosen!==-1||current!=='question')return;
   const id=r.ids[r.at];r.chosen=r.answers[r.at][index];r.turn++;
   if(r.chosen===(isGrammar(r,id)?0:id)){reward(r,id);sound.play('correct')}
   else{remember(id,isGrammar(r,id));sound.play('wrong')}
-  save();question();
+  if(save())recordPractice(id);
+  question();
 }
 function next(){
   const r=quickRun||state.run;if(!r||r.chosen<0||current!=='question')return;
@@ -2930,8 +2987,8 @@ function flip(i,el){
     showCombo(target.h+' · '+target.p+' · '+target.v+ui("　Đã thêm vào Cần ôn.","　已加入待复习列表。"));
   }
   // Commit the win on the last tap. Only the result sheet waits for the flip.
-  if(r.score===4){finish(true);return}
-  save();
+  if(r.score===4){if(finish(true))recordPractice(id);return}
+  if(save())recordPractice(r.ids[other>>1],id);
   resetTile=setTimeout(()=>{
     locked=false;if(!panel.open||current!=='match'||state.run!==r)return;
     if(!match)for(const [b,k] of [[one,j],[el,i]]){
@@ -2946,13 +3003,14 @@ function finish(waitForFlip=false){
   if(unlockedNow)state.unlocked=true;
   if(r.lesson!=null&&r.score>0)state.lesson=(r.lesson+1)%lessons.length;
   state.run=null;state.quizzes=Math.min(99999999,state.quizzes+1);if(!state.reminder)state.reminder=1;
-  save();
+  const committed=save();
   if(waitForFlip){
     resetTile=setTimeout(()=>{
       locked=false;
       if(panel.open&&current==='match'&&!state.run)showResult(r,unlockedNow);
     },480);
   }else showResult(r,unlockedNow);
+  return committed;
 }
 let lastResult;
 function showResult(r,unlockedNow,repaint=false){
@@ -3098,7 +3156,11 @@ launch().then(()=>{
   $('#garden').removeAttribute('inert');
   $('#loading').remove();
   window.addEventListener('hashchange',openNotebookLink);
-  openNotebookLink();
+  window.addEventListener('popstate',restoreSheet);
+  if(location.hash)openNotebookLink();
+  // Reload still starts in the garden, with the saved round ready to resume.
+  else if(history.state?.moonSheet&&performance.getEntriesByType('navigation')[0]?.type==='reload')history.back();
+  else restoreSheet();
   requestAnimationFrame(()=>window.dispatchEvent(new Event('moon-ready')));
 }).catch(()=>{
   const label=$('#loading span');
@@ -3126,7 +3188,7 @@ function sync(){
   catch{memoryOnly(true);return false}
   const typing=panel.open&&current==='backup'&&!$('#code').readOnly;
   state=next;previous=incoming;pendingLevel=false;imported=null;
-  resetFlip();quickRun=null;stroke=null;feedReady=0;
+  resetFlip();quickRun=null;lastRetry=null;lastResult=null;stroke=null;feedReady=0;
   if(!typing)hidePanel();
   $('#saveTip').hidden=true;
   clearTimeout(talkTimer);$('#bubble').replaceChildren();
