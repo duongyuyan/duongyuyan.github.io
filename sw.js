@@ -1,8 +1,10 @@
 'use strict';
 // Increment on release. Only retire DuongYuyan's previous versions after a full install.
-const CACHE_NAME = 'duongyuyan-v4.2';
+const CACHE_NAME = 'duongyuyan-v4.3';
 const CORE = [
   './index.html',
+  './nguyet-thu-hsk.html',
+  './nguyet-thu.webp?v=d13ce2d3f4',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
