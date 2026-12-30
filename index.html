@@ -106,6 +106,17 @@ link.href=matchMedia('(min-width:701px), (orientation:landscape) and (min-width:
 .moon-review svg{width:17px;height:17px}
 .moon-issue [aria-pressed=true] svg{fill:currentColor}
 @media(max-width:520px){.moon-review{padding:0 11px}.moon-issue{gap:4px}.moon-issue a{gap:5px}.moon-review-top a,.moon-issue em{font-size:12px}.moon-issue b{font-size:18px}.moon-issue small{font-size:12px}.moon-review-top img{width:29px}.moon-review-top{gap:5px}}
+/* Keep the full illustration and all four links within a laptop viewport.
+   Leave room for both bars, the grid gap and the page's bottom padding. */
+@media(min-width:1001px) and (min-aspect-ratio:10/11) {
+  .home{width:100%;margin-inline:auto;max-width:max(880px,calc((100svh - var(--bar) - 94px)*1.83))}
+}
+@media(min-width:1001px) and (min-aspect-ratio:10/11) {
+  @container (max-width:980px) {
+    html[lang=vi] .home .shortcuts .shortcut strong{font-size:2.12cqw;max-width:98%}
+    .home .shortcut span{max-width:86%}
+  }
+}
 /* Truyện dưới trăng. Keep the complete square prints on large screens. */
 .culture-page{width:100%;max-width:1200px}
 .culture-page .volume{gap:8px;min-width:0}
