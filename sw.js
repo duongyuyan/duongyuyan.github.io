@@ -1,6 +1,6 @@
 'use strict';
 // Increment on release. Only retire DuongYuyan's previous versions after a full install.
-const CACHE_NAME = 'duongyuyan-v4.5.1';
+const CACHE_NAME = 'duongyuyan-v4.5.2';
 const CORE = [
   './index.html',
   './nguyet-thu-hsk.html',
@@ -135,14 +135,22 @@ const optional = new Set(media.map(url => url.href));
 const jobs = new Map();
 
 // Limit background transfers on mobile. A new worker activates only after
-// every file has been cached. Content-addressed URLs can reuse a warm HTTP cache.
-async function fillCore(cache, urls) {
+// every file has been cached. Reuse unchanged illustrations, fonts and data
+// from a previous release even if the phone has cleared the HTTP cache.
+async function fillCore(cache, urls, previous) {
   const pending = urls.slice();
   async function saveNext() {
     while (pending.length) {
       const url = pending.shift();
       const immutable = url.searchParams.has('v') || /-[a-f0-9]{10}\./.test(url.pathname);
       try {
+        if (immutable && previous) {
+          const saved = await previous.match(url);
+          if (saved?.status === 200 && !saved.redirected) {
+            await cache.put(url, saved);
+            continue;
+          }
+        }
         await cache.add(new Request(url, {cache:immutable ? 'force-cache' : 'no-cache', priority:'low'}));
       } catch (error) {
         if (!immutable) throw error;
@@ -155,17 +163,22 @@ async function fillCore(cache, urls) {
 }
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
+    const old = (await caches.keys()).reverse().find(isPreviousVersion);
     const cache = await caches.open(CACHE_NAME);
-    await fillCore(cache,CORE.map(urlFor));
+    await fillCore(cache,CORE.map(urlFor),old && await caches.open(old));
     await cache.put(home, await cache.match(start));
     await self.skipWaiting();
   })());
 });
 
+function isPreviousVersion(key) {
+  return /^duongyuyan-v\d+(?:\.\d+)*$/.test(key) && key !== CACHE_NAME;
+}
+
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const names = await caches.keys();
-    const old = names.filter(key => /^duongyuyan-v\d+(?:\.\d+)*$/.test(key) && key !== CACHE_NAME);
+    const old = names.filter(isPreviousVersion);
     await Promise.all(old.map(key => caches.delete(key)));
     if (names.includes(MEDIA_CACHE)) {
       const cache = await caches.open(MEDIA_CACHE);
@@ -280,6 +293,9 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   const key = files.get(url.pathname);
+  // A failed preload can outlive a network outage. Retries of the same
+  // data version should also work if the offline cache has since recovered.
+  if (url.pathname === urlFor('./moon-study.js').pathname) url.searchParams.delete('retry');
   if (url.origin !== home.origin || !key || (key.search && url.search && key.search !== url.search)) return;
   const audio = key.pathname.endsWith('.mp3');
   const range = request.headers.get('Range');

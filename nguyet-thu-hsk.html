@@ -243,7 +243,6 @@ h3{font:700 24px/1.2 var(--serif);margin:18px 0 9px}
 .summary{padding:15px}.summary canvas{margin:0}
 .empty{text-align:center;display:grid;justify-items:center;padding:10px 0}
 .empty>.art{width:100px;margin-bottom:8px}.empty h3{font-size:27px;margin:4px 0 10px}
-.consult{display:flex;gap:14px;align-items:center;margin-bottom:16px}.consult .art{width:66px}
 .seg{display:flex;margin-bottom:16px;background:#ede3ce;padding:4px;gap:2px;border-radius:24px}
 .seg button{flex:1;min-height:44px;font-weight:650;border-radius:22px}
 .seg button[aria-pressed=true]{color:#fff6dd;background:#20554a;box-shadow:0 2px 6px #15342a25}
@@ -726,12 +725,12 @@ mark{color:#822f53;background:#fbe5ec}.blank{border-color:var(--rose)}
 .topbar #menu svg{position:absolute;width:10px;height:6px;left:calc(50% - 5px);bottom:4px;transition:transform .15s}
 .topbar #menu[aria-expanded=true] svg{transform:rotate(180deg)}
 .topbar #links{display:flex;position:static;flex-direction:row;gap:clamp(20px,2.35vw,44px);font:480 14px/1.35 var(--sans);background:none;box-shadow:none;border:0;margin:0;padding:0;width:auto;max-width:none;max-height:none;height:auto;overflow:visible}
-.topbar #links a{position:relative;display:flex;align-items:center;min-height:44px;height:auto;color:#525d73;font:inherit;padding:0}
+.topbar #links a{position:relative;display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;height:auto;color:#525d73;font:inherit;padding:0}
 .topbar #links a:hover{color:var(--ink)}
 .topbar #links a:after{content:"";position:absolute;inset:auto 0 2px;height:1.5px;background:currentColor;transform:scaleX(0);transition:transform .25s}
 .topbar #links a:hover:after{transform:scaleX(1)}
 .topbar #links svg{display:none}
-.topbar .tools{display:flex;align-items:center;justify-self:end;gap:calc(clamp(10px,1.5vw,26px) - 1px)}
+.topbar .tools{display:flex;align-items:center;justify-self:end;gap:clamp(10px,1.5vw,26px)}
 .topbar .lang-switch{display:flex}
 .topbar .lang-switch button{position:relative;width:44px;height:44px;font:410 13px/1.3 var(--sans);color:#5e606a;white-space:nowrap}
 .topbar .lang-switch button[aria-pressed=true]{color:var(--ink);font-weight:660}
@@ -755,7 +754,7 @@ html[lang=zh-CN] .topbar :is(#links a,.book){letter-spacing:.015em}
  .topbar .brand .wordmark{display:none}
  .topbar .wordmark{font-size:19px}
  .topbar #menu{display:block;color:var(--ink);margin-left:clamp(2px,5vw - 14px,7px);margin-right:auto}
- .topbar .tools{gap:3px}
+ .topbar .tools{gap:8px}
  .topbar .book{font-size:13px;padding:9px 14px}
  .topbar #links{display:none;position:absolute;top:calc(100% + var(--gap));left:max(var(--gutter),env(safe-area-inset-left));right:max(var(--gutter),env(safe-area-inset-right));margin:auto;max-width:590px;background:#fffefefc;box-shadow:0 3px 18px #1c294821;border-radius:16px;padding:5px 2px}
  .topbar #menu[aria-expanded=true]+#links{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
@@ -766,9 +765,7 @@ html[lang=zh-CN] .topbar :is(#links a,.book){letter-spacing:.015em}
 }
 @media(max-width:700px){:root{--gutter:4.2vw;--bar:65px}}
 @media(max-width:410px){
- .topbar .tools{gap:0}
- .topbar .lang-switch button:first-child{padding-left:11px}
- .topbar .lang-switch button:first-child:after{right:-3px}
+ .topbar .tools{gap:2px}
  .topbar .book{padding-inline:11px;gap:5px}
 }
 @media(max-width:379px){
@@ -777,13 +774,13 @@ html[lang=zh-CN] .topbar :is(#links a,.book){letter-spacing:.015em}
  .topbar .brand{min-width:44px;margin-left:-3.29px;justify-content:flex-end}
 }
 @media(max-width:360px){:root{--gutter:3.7vw;--bar:60px}}
-@media(max-width:359px){
+@media(max-width:370px){
  .topbar .wordmark{font-size:16px}
- .topbar .brand img{height:30px}
- .topbar .brand{margin-left:-11.86px}
- .topbar .book{padding-inline:10px}
+ .topbar .brand img{height:32px}
+ .topbar .brand{margin-left:-9.71px}
+ .topbar .book{padding-inline:9px;font-size:12px}
 }
-@media(max-width:350px){.topbar .book svg{display:none}.topbar .book{font-size:12px}}
+@media(max-width:355px){.topbar .book svg{display:none}}
 @media(min-width:701px) and (max-height:535px){:root{--bar:58px}.topbar #links a{font-size:13px}}
 @media(orientation:landscape) and (max-height:570px){
  .topbar #links a{height:44px;gap:2px}
@@ -815,6 +812,7 @@ html[lang=zh-CN] .topbar :is(#links a,.book){letter-spacing:.015em}
 .book-pin[aria-pressed=true] svg{fill:currentColor}
 .entry .book-pin{margin-left:0}.entry small+.book-pin,.desk-row .book-pin{margin-left:auto}
 .shelf-tabs{margin-bottom:10px}
+.summary+.hint,.hint+.entry{margin-top:10px}
 .shelf-tabs button{font-size:14px}
 .desk-link{display:flex;gap:8px;align-items:center;justify-content:center;color:var(--rose);font-weight:560;font-size:14px;min-height:46px}
 .desk-link svg{width:17px}
@@ -823,7 +821,16 @@ html[lang=zh-CN] .topbar :is(#links a,.book){letter-spacing:.015em}
 #quiz-feedback .book-pin{float:right;margin:-8px -6px 0 3px}
 #quiz-feedback{display:flow-root}
 @media(max-width:359px){.shelf-tabs button{font-size:12px}.entry>div{gap:6px;flex-wrap:wrap}.entry em{font-size:14px}}
-</style><link rel="preload" as="image" href="nt-props-e50f47d618.webp" fetchpriority="high"></head>
+</style><link rel="preload" as="image" href="nt-props-e50f47d618.webp" fetchpriority="high"><style>
+#study-recovery{margin:auto;inset:0;width:min(350px,calc(100vw - 32px));max-height:90dvh;overflow:auto;padding:24px;border:1px solid #dfe3ee;border-radius:22px;background:linear-gradient(145deg,#fff8f8,#f2f6ff);color:#1b2948;text-align:center;font:400 15px/1.55 var(--sans)}
+#study-recovery[open]{display:block;box-shadow:0 18px 70px #1826412b}
+#study-recovery strong{font:650 29px/1.24 var(--serif);letter-spacing:-.025em}
+#study-recovery p{margin:10px 0 16px}
+#study-recovery :is(button,a){display:inline-flex;align-items:center;justify-content:center;min-width:110px;min-height:44px;margin:3px 1px;padding:8px 14px;border-radius:24px;font:500 14px/1.4 var(--sans);color:#1b2948}
+#study-recovery button{background:#1b2948;color:white;border:0;cursor:pointer}
+#study-recovery::backdrop{background:#1b294846;backdrop-filter:blur(5px)}
+</style>
+</head>
 <body>
 <div id="loading" role="status"><img width="84" height="78" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTEyIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiPgogIDx0aXRsZT5EdW9uZ1l1eWFuPC90aXRsZT4KICA8IS0tIENyZXNjZW50IC0tPgogIDxwYXRoIGZpbGw9IiNmZmRiOTEiIGQ9Ik02MyA2QzM4IDEzIDI5IDQ1IDQ2IDY1QzYzIDg2IDk2IDgzIDEwOCA1N0MxMDUgODIgODEgMTAyIDUyIDk4QzI0IDk1IDYgNzEgMTAgNDVDMTQgMjEgMzYgMyA2MyA2WiIvPgogIDxwYXRoIGZpbGw9IiNlZmE0NzgiIGQ9Ik0xNyAyOEMzIDcyIDUzIDExMiA5NCA4MkM4MyA5NCA2OCAxMDAgNTIgOThDMjQgOTUgNiA3MSAxMCA0NVExMiAzNSAxNyAyOFoiLz4KICA8cGF0aCBmaWxsPSIjZmZmMmM4IiBkPSJNNjAgN0MzMCAxNSAyNCA1NCA0NCA3MEM2NiA4OSA5NyA4MiAxMDcgNTlDOTIgODQgNjEgODMgNDYgNjVDMjkgNDUgMzggMTMgNjAgN1oiLz4KICA8cGF0aCBmaWxsPSIjZmZmOWRjIiBkPSJNMTcgNTJDMTYgMzMgMzAgMTUgNDkgMTFDMzIgMTggMjIgMzEgMTcgNTJaIi8+CiAgPHBhdGggc3Ryb2tlPSIjNTgzZTQ5IiBzdHJva2Utd2lkdGg9IjIuNyIgZD0iTTYzIDZDMzggMTMgMjkgNDUgNDYgNjVDNjMgODYgOTYgODMgMTA4IDU3QzEwNSA4MiA4MSAxMDIgNTIgOThDMjQgOTUgNiA3MSAxMCA0NUMxNCAyMSAzNiAzIDYzIDZaIi8+CiAgPCEtLSBTY2FyZiBpbiB0aGUgYnJlZXplIC0tPgogIDxwYXRoIGZpbGw9IiNlZTkwYTEiIHN0cm9rZT0iIzliNTA2NiIgc3Ryb2tlLXdpZHRoPSIxLjI1IiBkPSJNNjIgNDVDNDkgNDIgNDUgMjkgMjUgMzhDNDIgMzUgNDIgNDkgNjIgNDlaIi8+CiAgPHBhdGggZmlsbD0iI2ZmYzJjOCIgZD0iTTI4IDM3QzQ1IDMxIDUwIDQyIDU5IDQ1QzQ2IDQyIDQ0IDMzIDI4IDM3WiIvPgogIDwhLS0gSW5rIGNhdCAtLT4KICA8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtNyA3MSAzOSkiPgogIDxwYXRoIGZpbGw9IiMzMDNlNjMiIHN0cm9rZT0iIzI4MzA0ZSIgc3Ryb2tlLXdpZHRoPSIxLjkiIGQ9Ik02MiA0OFE1NSA0NCA1NCAzOEw1MSAzOVE1NCAzNiA1NCAzM1E1MiAyMSA1NSAxNVE2MSAxNyA2NyAyM0w3MCAyMkw2OCAyMFE3MSAyMC40IDczIDIyLjVMNzYgMjNRODIgMTcgODcgMTVROTAgMjIgODggMzJRODggMzUgOTEgMzdMODggMzZRODggNDMgNzkgNDdRNjkgNTEgNjIgNDhaIi8+CiAgPHBhdGggZmlsbD0iIzY0NzZhMSIgZD0iTTU2IDE3UTU0IDIzIDU2IDMwUTU2IDIzIDU4IDE5TDY2IDIzUTYxIDE4IDU2IDE3Wk03NiAyNFE4MiAxOSA4NiAxN0w4NyAyNEw4NSAyMFoiLz4KICA8cGF0aCBmaWxsPSIjODA5MWI3IiBkPSJNNjMgMjVRNzEgMjAgODAgMjZRNzIgMjMgNjMgMjVaIi8+CiAgPC9nPgogIDxwYXRoIGZpbGw9IiMzMDNlNjMiIHN0cm9rZT0iIzI4MzA0ZSIgc3Ryb2tlLXdpZHRoPSIxLjkiIGQ9Ik02MyA0N0M2MiA1NyA1MiA1OCA1MiA3MVE2OCA4MiA4OCA3N0M5MyA2NSA4MiA1OSA4MCA0NloiLz4KICA8cGF0aCBmaWxsPSIjODE5MWIwIiBkPSJNNTUgNzBRNTQgNjQgNjQgNTVRNTYgNjQgNTUgNzBaIi8+CiAgPHBhdGggZmlsbD0iIzIzMmY1MCIgZD0iTTc4IDUxQzgwIDYzIDgyIDc1IDYxIDc1UTcyIDgxIDg4IDc3QzkxIDY2IDgzIDYwIDc4IDUxWiIvPgogIDwhLS0gQ3VybCBvdmVyIHRoZSBsb3dlciBob3JuIC0tPgogIDxwYXRoIHN0cm9rZT0iIzI4MzA0ZSIgc3Ryb2tlLXdpZHRoPSIxLjkiIGZpbGw9IiMzMDNlNjMiIGQ9Ik03NiA3M0M4MSA4MCA3OCA5OCA5NCA5OEMxMDAgOTggMTA1IDk1IDEwNSA5MlExMDUgOTAgMTAyIDg5Qzk5IDg3IDEwMSA4NCAxMDUgODRDMTE3IDgzIDExNiA5OCAxMDUgMTAzQzk1IDEwOCA4MCAxMDYgNzYgOTZDNzIgODcgNzcgODIgNjcgNzgiLz4KICA8cGF0aCBmaWxsPSIjMzAzZTYzIiBkPSJNNjggNzRDNzIgNzQgNzUgNzEgNzcgNjZRNzYgNzAgNzggNzVDNzggNzkgNzIgNzcgNjggNzRaIi8+CiAgPHBhdGggZmlsbD0iIzcwODNhZSIgZD0iTTEwMiA4NkMxMTUgODMgMTEzIDk4IDEwMCAxMDFRMTEyIDk2IDEwOSA4OVExMDggODYgMTAyIDg2WiIvPgogIDwhLS0gUGluayByaWJib24gLS0+CiAgPHBhdGggZmlsbD0iI2Y2YTFiMiIgc3Ryb2tlPSIjOWI1MDY2IiBzdHJva2Utd2lkdGg9IjEuMjUiIGQ9Ik02MiA0NkM1MSA0MiA0MSA1NyAyMyA0OUwyNyA1NkM0NCA2MiA1MyA0OCA2MyA1MFoiLz4KICA8cGF0aCBmaWxsPSIjZmZjY2NkIiBkPSJNMjYgNTFDNDQgNTcgNDggNDQgNjAgNDZDNTEgNDYgNDIgNTkgMjggNTRaIi8+CiAgPHBhdGggZmlsbD0iI2Y2YTFiMiIgc3Ryb2tlPSIjOWI1MDY2IiBzdHJva2Utd2lkdGg9IjEuMyIgZD0iTTYwIDQ0UTcwIDQ4IDgxIDQzTDgzIDQ5UTcyIDU1IDYwIDUwWiIvPgogIDxwYXRoIGZpbGw9IiNmZmNlY2YiIGQ9Ik02MiA0NVE3MCA0OCA4MSA0NFE3NCA1MCA2MiA0N1oiLz4KICA8cGF0aCBmaWxsPSIjZmZiM2JmIiBzdHJva2U9IiM5OTUzNmIiIHN0cm9rZS13aWR0aD0iMS4xIiBkPSJNNjMgNDZDNjAgNDEgNTUgNDUgNTcgNDlDNTggNTQgNjQgNTIgNjMgNDZaIi8+Cjwvc3ZnPgo=" alt=""><strong data-game-zh="月宠 HSK">Nguyệt Thú HSK</strong><span data-game-zh="正在打开月下庭院…">Đang mở sân trăng…</span><a href="https://duongyuyan.github.io/#top" data-game-zh="返回首页">Về trang chủ</a></div>
 <main inert id="garden" aria-label="Sân trăng">
@@ -849,7 +856,7 @@ html[lang=zh-CN] .topbar :is(#links a,.book){letter-spacing:.015em}
           <button data-lang="vi" lang="vi" aria-pressed="true">VI</button>
           <button data-lang="zh" lang="zh-CN" aria-pressed="false">中文</button>
         </div>
-        <button class="cta book" aria-label="Hẹn tư vấn 1:1 (15 phút)" aria-controls="sheet" data-do="consult" aria-haspopup="dialog"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /><path d="M8 13h.01" /><path d="M12 13h.01" /><path d="M16 13h.01" /><path d="M8 17h.01" /><path d="M12 17h.01" /><path d="M16 17h.01" /></svg><span data-zh="预约咨询">Hẹn tư vấn</span></button>
+        <a class="cta book" href="https://duongyuyan.github.io/#lien-he" aria-label="Hẹn tư vấn 1:1 (15 phút)"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /><path d="M8 13h.01" /><path d="M12 13h.01" /><path d="M16 13h.01" /><path d="M8 17h.01" /><path d="M12 17h.01" /><path d="M16 17h.01" /></svg><span data-zh="预约咨询">Hẹn tư vấn</span></a>
       </div>
     </div>
   </header>
@@ -876,7 +883,7 @@ html[lang=zh-CN] .topbar :is(#links a,.book){letter-spacing:.015em}
   }
   restore();
   for(const b of header.querySelectorAll('[data-lang]'))b.addEventListener('click',()=>language(b.dataset.lang,true));
-  window.addEventListener('storage',e=>{if(e.key===key)language(e.newValue)});
+  window.addEventListener('storage',e=>{if(e.key===key||e.key===null)restore()});
   window.addEventListener('pageshow',e=>{if(e.persisted)restore()});
   matchMedia('(min-width:861px)').addEventListener?.('change',()=>header.querySelector('#menu').setAttribute('aria-expanded','false'));
 })();
@@ -915,7 +922,7 @@ html[lang=zh-CN] .topbar :is(#links a,.book){letter-spacing:.015em}
     <button data-do="notes"><span class="medal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm1 0v18m4-18v8l2.5-2L16 11V3"/></svg><b hidden id="miss"></b></span><span data-game-zh="笔记">Sổ tay</span></button>
     <button data-do="backup"><span class="medal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16H7a5 5 0 1 1 0-10 6 6 0 0 1 11 2 4 4 0 0 1-1 8h-1m-4-5v10m-3-7 3-3 3 3"/></svg></span><span data-game-zh="备份">Sao lưu</span></button>
   </div>
-  <a class="story-mark" href="https://duongyuyan.github.io/#truyen-duoi-trang-01" target="_blank" rel="noopener noreferrer" aria-label="Truyện dưới trăng, bài 01 (mở trong thẻ mới)" data-game-aria="月下故事 · 第 01 课（在新标签页打开）">
+  <a class="story-mark" href="https://duongyuyan.github.io/#van-hoa">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3.5A9 9 0 1 0 21 16a8 8 0 0 1-6-12.5Z" fill="currentColor" stroke="none"/></svg>
     <span data-game-zh="月下故事">Truyện dưới trăng</span>
   </a>
@@ -933,7 +940,70 @@ html[lang=zh-CN] .topbar :is(#links a,.book){letter-spacing:.015em}
 <img alt="" id="dawnP" data-src="nt-dawnp-e2b4c1b76a.webp">
 <img alt="" id="pets" data-src="nguyet-thu.webp?v=d13ce2d3f4">
 <img alt="" id="props" fetchpriority="high" src="nt-props-e50f47d618.webp"><img alt="" id="items"><img alt="" id="gems"></div>
-<script src="moon-study.js?v=ffa3e2e286"></script><script>
+<script>
+// The initial app, retry control and its text must work even if the data file never arrives.
+(function loadStudy(start) {
+  const source = document.querySelector('link[rel=preload][as=script][href*="moon-study.js"]').href;
+  let pending = false, started = false, attempts = 0, timeout, retry, box;
+  let zh = false;
+  try { zh = localStorage.getItem('lune-lang') === 'zh'; } catch {}
+  const label = (vi,cn) => zh ? cn : vi;
+  function showIssue() {
+    if (!box) {
+      box = document.createElement('dialog');
+      box.id = 'study-recovery';
+      box.lang = zh ? 'zh-CN' : 'vi';
+      box.setAttribute('aria-labelledby','study-status');
+      box.innerHTML = '<strong>DuongYuyan</strong><p role="status" id="study-status"></p><button type="button"></button><a href="./">'+label('Về trang chủ','返回首页')+'</a>';
+      box.addEventListener('cancel', e => e.preventDefault());
+      box.querySelector('button').onclick = () => pending ? location.reload() : load();
+      document.body.append(box);
+      box.showModal();
+    }
+    box.querySelector('p').textContent = pending
+      ? label('Đang kết nối lại với kho học liệu…','正在重新连接学习资料库…')
+      : label('Chưa tải được học liệu. Kiểm tra kết nối rồi thử lại nhé.','学习资料加载失败，请检查网络后重试。');
+    box.querySelector('button').textContent = pending ? label('Tải lại trang','刷新页面') : label('Tải lại bài','重新加载');
+  }
+  function load() {
+    if (started || pending) return;
+    clearTimeout(retry);
+    pending = true;
+    if (box) showIssue();
+    timeout = setTimeout(showIssue,7000);
+    const script = document.createElement('script');
+    // WebKit can retain a failed preload for this URL until the page is closed.
+    script.src = attempts ? source+'&retry='+attempts : source;
+    attempts++;
+    script.fetchPriority = 'high';
+    script.onerror = () => {
+      clearTimeout(timeout);
+      pending = false;
+      script.remove();
+      if (!box && attempts === 1 && navigator.onLine) {
+        retry = setTimeout(load,550);
+      } else showIssue();
+    };
+    script.onload = () => {
+      clearTimeout(timeout);
+      if (typeof MoonBook !== 'object' || typeof episodes === 'undefined' || typeof HSK_DATA !== 'object') {
+        // A partial response may already have declared constants. Retry in a fresh document.
+        showIssue();
+        box.querySelector('p').textContent = label('Học liệu chưa tải đủ. Hãy tải lại trang nhé.','学习资料加载不完整，请刷新页面。');
+        return;
+      }
+      started = true;
+      window.removeEventListener('online',load);
+      box?.close();
+      box?.remove();
+      start();
+    };
+    document.head.append(script);
+  }
+  window.addEventListener('online',load);
+  load();
+})(function startDuongYuyan() {
+
 'use strict';
 (() => {
 const VOCAB=HSK_DATA.grammar.map((quiz,id)=>({...HSK_DATA.vocabulary[id],...quiz}));
@@ -1063,8 +1133,8 @@ const han=s=>'<span lang="zh-CN">'+s+'</span>';
 // Storage IDs are stable. Only the picker presents Mèo Trăng first.
 const brandSeal='<img class="moon-seal" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTEyIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiPgogIDx0aXRsZT5EdW9uZ1l1eWFuPC90aXRsZT4KICA8IS0tIENyZXNjZW50IC0tPgogIDxwYXRoIGZpbGw9IiNmZmRiOTEiIGQ9Ik02MyA2QzM4IDEzIDI5IDQ1IDQ2IDY1QzYzIDg2IDk2IDgzIDEwOCA1N0MxMDUgODIgODEgMTAyIDUyIDk4QzI0IDk1IDYgNzEgMTAgNDVDMTQgMjEgMzYgMyA2MyA2WiIvPgogIDxwYXRoIGZpbGw9IiNlZmE0NzgiIGQ9Ik0xNyAyOEMzIDcyIDUzIDExMiA5NCA4MkM4MyA5NCA2OCAxMDAgNTIgOThDMjQgOTUgNiA3MSAxMCA0NVExMiAzNSAxNyAyOFoiLz4KICA8cGF0aCBmaWxsPSIjZmZmMmM4IiBkPSJNNjAgN0MzMCAxNSAyNCA1NCA0NCA3MEM2NiA4OSA5NyA4MiAxMDcgNTlDOTIgODQgNjEgODMgNDYgNjVDMjkgNDUgMzggMTMgNjAgN1oiLz4KICA8cGF0aCBmaWxsPSIjZmZmOWRjIiBkPSJNMTcgNTJDMTYgMzMgMzAgMTUgNDkgMTFDMzIgMTggMjIgMzEgMTcgNTJaIi8+CiAgPHBhdGggc3Ryb2tlPSIjNTgzZTQ5IiBzdHJva2Utd2lkdGg9IjIuNyIgZD0iTTYzIDZDMzggMTMgMjkgNDUgNDYgNjVDNjMgODYgOTYgODMgMTA4IDU3QzEwNSA4MiA4MSAxMDIgNTIgOThDMjQgOTUgNiA3MSAxMCA0NUMxNCAyMSAzNiAzIDYzIDZaIi8+CiAgPCEtLSBTY2FyZiBpbiB0aGUgYnJlZXplIC0tPgogIDxwYXRoIGZpbGw9IiNlZTkwYTEiIHN0cm9rZT0iIzliNTA2NiIgc3Ryb2tlLXdpZHRoPSIxLjI1IiBkPSJNNjIgNDVDNDkgNDIgNDUgMjkgMjUgMzhDNDIgMzUgNDIgNDkgNjIgNDlaIi8+CiAgPHBhdGggZmlsbD0iI2ZmYzJjOCIgZD0iTTI4IDM3QzQ1IDMxIDUwIDQyIDU5IDQ1QzQ2IDQyIDQ0IDMzIDI4IDM3WiIvPgogIDwhLS0gSW5rIGNhdCAtLT4KICA8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtNyA3MSAzOSkiPgogIDxwYXRoIGZpbGw9IiMzMDNlNjMiIHN0cm9rZT0iIzI4MzA0ZSIgc3Ryb2tlLXdpZHRoPSIxLjkiIGQ9Ik02MiA0OFE1NSA0NCA1NCAzOEw1MSAzOVE1NCAzNiA1NCAzM1E1MiAyMSA1NSAxNVE2MSAxNyA2NyAyM0w3MCAyMkw2OCAyMFE3MSAyMC40IDczIDIyLjVMNzYgMjNRODIgMTcgODcgMTVROTAgMjIgODggMzJRODggMzUgOTEgMzdMODggMzZRODggNDMgNzkgNDdRNjkgNTEgNjIgNDhaIi8+CiAgPHBhdGggZmlsbD0iIzY0NzZhMSIgZD0iTTU2IDE3UTU0IDIzIDU2IDMwUTU2IDIzIDU4IDE5TDY2IDIzUTYxIDE4IDU2IDE3Wk03NiAyNFE4MiAxOSA4NiAxN0w4NyAyNEw4NSAyMFoiLz4KICA8cGF0aCBmaWxsPSIjODA5MWI3IiBkPSJNNjMgMjVRNzEgMjAgODAgMjZRNzIgMjMgNjMgMjVaIi8+CiAgPC9nPgogIDxwYXRoIGZpbGw9IiMzMDNlNjMiIHN0cm9rZT0iIzI4MzA0ZSIgc3Ryb2tlLXdpZHRoPSIxLjkiIGQ9Ik02MyA0N0M2MiA1NyA1MiA1OCA1MiA3MVE2OCA4MiA4OCA3N0M5MyA2NSA4MiA1OSA4MCA0NloiLz4KICA8cGF0aCBmaWxsPSIjODE5MWIwIiBkPSJNNTUgNzBRNTQgNjQgNjQgNTVRNTYgNjQgNTUgNzBaIi8+CiAgPHBhdGggZmlsbD0iIzIzMmY1MCIgZD0iTTc4IDUxQzgwIDYzIDgyIDc1IDYxIDc1UTcyIDgxIDg4IDc3QzkxIDY2IDgzIDYwIDc4IDUxWiIvPgogIDwhLS0gQ3VybCBvdmVyIHRoZSBsb3dlciBob3JuIC0tPgogIDxwYXRoIHN0cm9rZT0iIzI4MzA0ZSIgc3Ryb2tlLXdpZHRoPSIxLjkiIGZpbGw9IiMzMDNlNjMiIGQ9Ik03NiA3M0M4MSA4MCA3OCA5OCA5NCA5OEMxMDAgOTggMTA1IDk1IDEwNSA5MlExMDUgOTAgMTAyIDg5Qzk5IDg3IDEwMSA4NCAxMDUgODRDMTE3IDgzIDExNiA5OCAxMDUgMTAzQzk1IDEwOCA4MCAxMDYgNzYgOTZDNzIgODcgNzcgODIgNjcgNzgiLz4KICA8cGF0aCBmaWxsPSIjMzAzZTYzIiBkPSJNNjggNzRDNzIgNzQgNzUgNzEgNzcgNjZRNzYgNzAgNzggNzVDNzggNzkgNzIgNzcgNjggNzRaIi8+CiAgPHBhdGggZmlsbD0iIzcwODNhZSIgZD0iTTEwMiA4NkMxMTUgODMgMTEzIDk4IDEwMCAxMDFRMTEyIDk2IDEwOSA4OVExMDggODYgMTAyIDg2WiIvPgogIDwhLS0gUGluayByaWJib24gLS0+CiAgPHBhdGggZmlsbD0iI2Y2YTFiMiIgc3Ryb2tlPSIjOWI1MDY2IiBzdHJva2Utd2lkdGg9IjEuMjUiIGQ9Ik02MiA0NkM1MSA0MiA0MSA1NyAyMyA0OUwyNyA1NkM0NCA2MiA1MyA0OCA2MyA1MFoiLz4KICA8cGF0aCBmaWxsPSIjZmZjY2NkIiBkPSJNMjYgNTFDNDQgNTcgNDggNDQgNjAgNDZDNTEgNDYgNDIgNTkgMjggNTRaIi8+CiAgPHBhdGggZmlsbD0iI2Y2YTFiMiIgc3Ryb2tlPSIjOWI1MDY2IiBzdHJva2Utd2lkdGg9IjEuMyIgZD0iTTYwIDQ0UTcwIDQ4IDgxIDQzTDgzIDQ5UTcyIDU1IDYwIDUwWiIvPgogIDxwYXRoIGZpbGw9IiNmZmNlY2YiIGQ9Ik02MiA0NVE3MCA0OCA4MSA0NFE3NCA1MCA2MiA0N1oiLz4KICA8cGF0aCBmaWxsPSIjZmZiM2JmIiBzdHJva2U9IiM5OTUzNmIiIHN0cm9rZS13aWR0aD0iMS4xIiBkPSJNNjMgNDZDNjAgNDEgNTUgNDUgNTcgNDlDNTggNTQgNjQgNTIgNjMgNDZaIi8+Cjwvc3ZnPgo=">';
 
-// Game controls follow the site's language. Word glosses and explanations
-// remain in Vietnamese. Only the static labels are refreshed on a switch.
+// Game controls and the active drawer follow the site's language.
+// Vocabulary glosses and explanations remain in Vietnamese.
 const ui=(vi,zh)=>document.documentElement.lang.startsWith('zh')?zh:vi;
 const petName=id=>ui(names[id],species[id]);
 const petLevel=n=>ui('Cấp '+n,n+' 级');
@@ -1081,7 +1151,8 @@ paintGameLanguage();
 document.addEventListener('lune-language',()=>{
   paintGameLanguage();
   updateHUD();
-  if(!panel.open){
+  if(panel.open)redrawSheet();
+  else{
     if(!$('#saveTip').hidden)offerSave();
     if($('#bubble').textContent)say('你好！',ui('Chạm để vuốt ve','点一下，摸摸我'),3000);
   }
@@ -1385,8 +1456,14 @@ function checksum(snapshot){
   }
   return ((~crc)>>>0).toString(16).padStart(8,'0');
 }
-function encode(){
-  const json=JSON.stringify({...state,crc32:checksum(state)});
+// Only portable bookmark IDs travel with the game. Local notes, the active
+// study session and review dates belong to the website on this device.
+const bookmarkIds=new Set([...MoonBook.byKey.keys(),...Object.keys(storyExtra).map(k=>'x-'+k),
+  ...episodes.flatMap((ep,i)=>ep.pages.map((_,j)=>'q-'+i+'-'+j))]);
+const validBookmark=k=>integer(k,1,1000)||bookmarkIds.has(k);
+function encode(desk){
+  const snapshot=desk.unavailable?state:{...state,bookmarks:[...desk.keys]};
+  const json=JSON.stringify({...snapshot,crc32:checksum(snapshot)});
   const bytes=new TextEncoder().encode(json);
   return btoa(Array.from(bytes,v=>String.fromCharCode(v)).join(''));
 }
@@ -1401,7 +1478,10 @@ function decode(value){
     delete raw.crc32;
     if(stamp!==checksum(raw))throw Error('Damaged backup');
   }
-  return validate(raw);
+  const game=validate(raw),bookmarks=raw.bookmarks;
+  if(bookmarks!==undefined&&(!Array.isArray(bookmarks)||bookmarks.length>1000+bookmarkIds.size||
+    !bookmarks.every(validBookmark)||new Set(bookmarks).size!==bookmarks.length))throw Error('Invalid bookmarks');
+  return {game,bookmarks};
 }
 const setText=(sel,t)=>$(sel).textContent=t;
 function updateHUD(){
@@ -2375,24 +2455,21 @@ function feed(i){
   state.stock[i]--;p.hunger=Math.min(100,p.hunger+f.sat);p.mood=Math.min(100,p.mood+f.love);
   grow(state.pet,3);save();hidePanel();scene.animate('feed',i);sound.play('feed');say(i===2?'谢谢！':'好吃！',i===2?ui("Trà thơm quá! +3 EXP","好香的茶！+3 EXP"):ui("Ngon quá! +3 EXP","真好吃！+3 EXP"),3000);
 }
-function consult(){
-  openPage('consult',ui("15 phút cùng Oanh","和杨莺聊 15 分钟"),ui("Tư vấn 1:1","一对一咨询"),
-    '<div class="consult">'+item(1)+'<p>'+ui("Chọn lớp tiếng Trung, tiếng Việt hoặc trao đổi về dự định du học Trung Quốc cùng Dương Oanh.","和杨莺聊聊中文课、越南语课或来华留学计划。")+'</p></div>'+
-    hint(ui("Buổi tư vấn đầu tiên miễn phí. Trang đặt lịch sẽ mở trong thẻ mới.","首次咨询免费。预约页面将在新标签页打开。"))+
-    foot('<a class="primary" href="'+homeBase+'#lien-he" rel="noopener noreferrer" target="_blank"'+ui(">Đặt lịch 1:1 ",">预约一对一咨询 ")+''+icon('external')+'</a>'));
-}
 function backup(mode='export'){
   imported=null;
-  const exp=mode==='export';
+  const exp=mode==='export',desk=exp?readDesk():null;
+  const scope=exp&&(desk.unavailable
+    ?ui('Không đọc được Sổ tay. Mã chỉ chứa tiến trình game.','无法读取笔记，备份码仅含游戏进度。')
+    :ui('Mã gồm tiến trình game và '+desk.keys.size+' mục đã lưu. Ghi chú riêng chỉ lưu trên máy này.','含游戏进度和 '+desk.keys.size+' 项收藏。个人笔记仅保留在本机。'));
   const tabs='<div class="seg">'+[ui("Xuất mã","导出备份码"),ui("Nhập mã","导入备份码")].map((s,i)=>cmd(i?'import':'export',s,'','aria-pressed="'+(exp===(i===0))+'"')).join('')+'</div>';
   openPage('backup',ui("Mã sao lưu","备份码"),ui("Giữ bé bên mình","保存学习进度"),tabs+
-    hint(exp?ui("Sao chép và cất mã ở nơi riêng tư. Trên thiết bị mới, mở Nhập mã để khôi phục.","复制备份码并妥善保管。在新设备上选择“导入备份码”即可恢复进度。"):ui("Dán toàn bộ mã từ thiết bị cũ. Bạn sẽ xem trước dữ liệu trước khi khôi phục.","请粘贴旧设备上的完整备份码。恢复前可以预览进度。"))+
+    hint(exp?scope:ui("Dán toàn bộ mã từ thiết bị cũ. Bạn sẽ xem trước dữ liệu trước khi khôi phục.","请粘贴旧设备上的完整备份码。恢复前可以预览进度。"))+
     '<label for="code">'+(exp?ui("Mã của bạn","你的备份码"):ui("Mã cần khôi phục","要导入的备份码"))+'</label><textarea spellcheck="false" autocapitalize="off" autocomplete="off" id="code" aria-describedby="saveMessage" maxlength="24000" rows="4" '+(exp?'readonly':'')+'></textarea>'+
     '<p id="saveMessage" role="status"></p>'+
     foot(exp?cmd('copy',icon('copy')+ui(" Sao chép mã"," 复制备份码")):cmd('preview',ui("Xem trước ","预览")+icon('next')))+
-    hint(damaged?ui("Bản lưu trên máy không đọc được. Hãy nhập mã hợp lệ để thay thế, hoặc xuất mã giữ lượt chơi tạm này.","无法读取本机存档。请导入有效备份码，或导出当前进度。"):canSave?ui("Trò chơi tự lưu trên trình duyệt này.","进度会自动保存在此浏览器中。"):ui("Tiến trình chỉ giữ trong phiên này. Hãy xuất mã trước khi đóng trang.","当前进度仅在本次打开时有效。请在关闭页面前导出备份码。")));
+    hint(damaged?ui("Bản lưu trên máy không đọc được. Hãy nhập mã hợp lệ để thay thế, hoặc xuất mã giữ lượt chơi tạm này.","无法读取本机存档。请导入有效备份码，或导出当前进度。"):canSave?(exp?ui("Giữ mã ở nơi riêng tư. Chọn Nhập mã trên máy mới.","请妥善保管备份码，在新设备上选择“导入备份码”。"):ui("Mục đã lưu trên máy sẽ được giữ lại.","本机已有的收藏将保留。")):ui("Tiến trình chỉ giữ trong phiên này. Hãy xuất mã trước khi đóng trang.","当前进度仅在本次打开时有效。请在关闭页面前导出备份码。")));
   const field=$('#code');
-  if(exp)field.value=encode();
+  if(exp)field.value=encode(desk);
   else field.oninput=()=>{
     field.removeAttribute('aria-invalid');
     setText('#saveMessage','');$('#status').hidden=true;
@@ -2416,10 +2493,15 @@ function preview(){
     status(ui("Mã chưa hợp lệ. Tiến trình của bạn vẫn được giữ nguyên.","备份码无效，原有进度未变。"),4200);
     return;
   }
-  const p=imported;
+  showPreview();
+}
+function showPreview(){
+  const {game:p,bookmarks}=imported;
   openPage('preview',ui("Khôi phục tiến trình?","恢复进度吗？"),ui("Kiểm tra mã","核对备份码"),
    '<div class="row summary">'+face(p.pet)+'<div><strong>'+petName(p.pet)+' · '+petLevel(level(p.pets[p.pet]))+'</strong><small>'+p.coins+ui(" ngọc · "," 颗宝石 · ")+p.quizzes+''+ui(" lượt học · "," 轮练习 · ")+''+p.missed.length+''+ui(" từ cần ôn</small>"," 个词待复习</small>")+'</div></div>'+
-   hint(ui("Tiến trình trong mã sẽ thay thế dữ liệu hiện tại trên máy. Nếu muốn giữ bản cũ, hãy xuất mã trước.","恢复会覆盖本机进度。如需保留，请先导出当前备份码。"))+
+   hint(ui('Mã sẽ thay thế tiến trình game trên máy này. ','恢复将覆盖本机的游戏进度。')+
+     (bookmarks?.length?ui('Gộp '+bookmarks.length+' mục đã lưu vào Sổ tay, giữ nguyên ghi chú và các mục hiện có.','将合并 '+bookmarks.length+' 项收藏，保留本机已有的收藏和笔记。'):
+       ui('Mã không có mục đã lưu. Sổ tay trên máy vẫn được giữ nguyên.','备份码不含收藏。本机现有收藏和笔记保持不变。')))+
    foot(cmd('cancel',ui("Hủy","取消"),'soft')+cmd('restore',ui("Khôi phục","恢复"))),()=>backup('import'));
 }
 function restore(){
@@ -2435,10 +2517,13 @@ function restore(){
     }catch{}
   }
   if(sync())return;
-  state=imported;imported=null;pendingLevel=false;feedReady=0;
+  const {game,bookmarks}=imported;
+  state=game;imported=null;pendingLevel=false;feedReady=0;
   if(!save())return;
+  const merged=mergeBookmarks(bookmarks);
   hidePanel();scene.animate('switch');
   sound.play('win');say('',ui("Mình về rồi!","我回来啦！"),3000);
+  if(!merged)return notice(ui('Đã mở game nhưng chưa lưu đủ Sổ tay. Hãy giữ mã để thử lại.','游戏已恢复，收藏未完全保存。请保留备份码以便重试。'),6500);
   notice(canSave?ui("Đã khôi phục tiến trình.","进度已恢复。"):ui("Đã khôi phục trong phiên này. Hãy giữ mã sao lưu.","本次已恢复进度，请妥善保管备份码。"));
 }
 function dispatch(k,el){
@@ -2446,7 +2531,7 @@ function dispatch(k,el){
   const actions={
     pets:selectPet,health,streak,feed:()=>inventory(false),shop:()=>inventory(true),buy:()=>buy(n),eat:()=>feed(n),
     choose:()=>{state.pet=n;save();hidePanel();scene.animate('switch');sound.play('pet');say(species[n],ui(names[n],"一起学习吧！"),3500)},
-    consult,backup:()=>{if(state.reminder===1)dismiss();backup()},export:()=>backup(),import:()=>backup('import'),
+    backup:()=>{if(state.reminder===1)dismiss();backup()},export:()=>backup(),import:()=>backup('import'),
     copy:copyCode,preview,cancel:()=>backup('import'),restore,exit:hidePanel
   };
   if(actions[k])actions[k]();else studyAction(k,n,el);
@@ -2457,8 +2542,8 @@ function dispatch(k,el){
 const word=i=>VOCAB[i];
 const byBand=()=>VOCAB.map((w,i)=>i).filter(i=>state.band===0?beginner(i):word(i).l===bands[state.band]);
 const runBand=r=>r.ids.every(beginner)?bands[0]:word(r.ids[0]).l;
-let firstTile=null,resetTile=0,locked=false;
-function resetFlip(){clearTimeout(resetTile);firstTile=null;locked=false}
+let firstTile=null,resetTile=0,locked=false,translateAfterFlip=false;
+function resetFlip(){clearTimeout(resetTile);firstTile=null;locked=false;translateAfterFlip=false}
 // A one-word retry is temporary. Its rewards and notebook changes persist,
 // while the main quiz (including a half-finished match board) stays resumable.
 let quickRun=null;
@@ -2471,11 +2556,30 @@ function readDesk(){
     const ids=JSON.parse(localStorage.getItem(MoonBook.wordsKey)||'[]');
     const db=JSON.parse(localStorage.getItem(MoonBook.deskKey)||'{}');
     if(!Array.isArray(ids)||!db||typeof db!=='object'||Array.isArray(db)||!Array.isArray(db.more??[]))throw Error();
-    const keys=new Set([...ids.filter(n=>Number.isInteger(n)&&n>0&&n<=1000),
-      ...(db.more||[]).filter(n=>typeof n==='string'&&/^(m-\d+|q-\d+-\d+|x-[\w-]+)$/.test(n))]);
+    const keys=new Set([...ids.filter(n=>integer(n,1,1000)),
+      ...(db.more||[]).filter(n=>typeof n==='string'&&validBookmark(n))]);
     return {keys,ids,db};
   }catch{return {keys:new Set(),db:{},unavailable:true}}
 }
+function mergeBookmarks(bookmarks){
+  if(!bookmarks?.length)return true;
+  const {keys,ids,db,unavailable}=readDesk();
+  if(unavailable)return false;
+  const incoming=bookmarks.filter(k=>!keys.has(k));
+  const words=incoming.filter(k=>typeof k==='number'),extra=incoming.filter(k=>typeof k==='string');
+  try{
+    if(words.length)localStorage.setItem(MoonBook.wordsKey,JSON.stringify([...ids,...words]));
+    if(extra.length)localStorage.setItem(MoonBook.deskKey,JSON.stringify({...db,more:[...(db.more||[]),...extra]}));
+    return true;
+  }catch{return false}
+}
+// Match the homepage's “Truyện dưới trăng” shortcut, including mid-story resume.
+function syncStoryLink(){
+  const {last}=readDesk().db;
+  const ep=last?.type==='story'&&!last.solved&&integer(last.ep,0,episodes.length-1)?episodes[last.ep]:null;
+  $('.story-mark').setAttribute('href',homeBase+'#'+(ep?.slug||'van-hoa'));
+}
+syncStoryLink();
 function bookPin(key,active){
   const title=bookText(active?'Bỏ lưu':'Lưu từ',active?'取消收藏':'收藏');
   return '<button type="button" data-book-key="'+safeBook(key)+'" class="book-pin" aria-label="'+title+'" title="'+title+'" aria-pressed="'+active+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4q0-1 1-1h12q1 0 1 1v17l-7-4.8L5 21Z"/></svg></button>';
@@ -2555,7 +2659,9 @@ async function savedCards(retain=false){
 }
 let savedTop=0;
 function refreshDesk(){
+  syncStoryLink();
   if(!panel.open)return;
+  if(current==='backup'&&$('#code').readOnly){redrawSheet();return}
   if(current==='saved'){savedTop=content.scrollTop;savedCards(true);return}
   const {keys}=readDesk();
   const label=$('.shelf-tabs [data-do="saved"]');
@@ -2603,7 +2709,7 @@ function notes(retain=false){
       '<footer class="entry-actions">'+control('master',ui("Đã nhớ","已掌握"),'soft')+control('retry',ui("Ôn ngay","立即复习"),'pill')+'</footer></article>';
   }).join('');
   openPage('notes',ui("Sổ tay ôn tập","复习笔记"),n+ui(' từ cần ôn · Nguyệt Thú HSK',' 个词待复习 · 月宠 HSK'),shelfTabs(false,desk.keys.size)+(n?
-    hint(ui("Chọn “Đã nhớ” hoặc trả lời đúng khi ôn để gỡ từ khỏi Sổ tay.","选择“已掌握”或在复习时答对，即可移出错题本。词义和讲解使用越南语。"))+
+    hint(ui("Chọn “Đã nhớ” hoặc trả lời đúng để bỏ từ khỏi Cần ôn. Mục Đã lưu vẫn giữ nguyên.","选择“已掌握”或复习时答对，即可移出错题本。收藏不变。"))+
     (n>1?foot(cmd('review',ui('Ôn nhanh '+Math.min(5,n)+' từ ','快速复习 '+Math.min(5,n)+' 个词 ')+icon('next'))):'')+rows:
     '<div class="empty">'+item(3)+'<h3'+ui(">Chưa có từ cần ôn</h3>",">暂时没有需要复习的词</h3>")+'<p>'+ui("Khi bạn trả lời chưa đúng, từ đó sẽ vào đây cùng pinyin, từ loại và cách dùng.","答错的词会显示在这里，并附拼音、词性和越南语用法说明。")+'</p></div>'+foot(cmd('study',ui("Ôn HSK ","练习 HSK")+icon('next'))))+deskLink(),null,retain);
 }
@@ -2740,7 +2846,7 @@ function question(){
       'option '+tag,'data-n="'+j+'" '+(shown?'disabled':''));
   }).join('');
   const label=grammar?ui("Điền vào chỗ trống","选词填空"):r.intro?ui("Chọn nghĩa","选择越南语释义"):kinds()[type];
-  const detail=shown?'<div id="quiz-feedback" class="feedback '+(ok?'good':'bad')+'">'+bookPin(MoonBook.key(id),readDesk().keys.has(MoonBook.key(id)))+'<strong>'+(ok?ui("Đúng rồi! +10 EXP · 5 ngọc · 1 món ăn","答对了！+10 EXP · 5 颗宝石 · 1 份食物"):state.missed.includes(id)?(grammar?ui("Đã lưu mẫu câu vào Sổ tay","句型已加入复习笔记"):ui("Đã lưu từ vào Sổ tay","已加入复习笔记")):ui("Bạn đã ôn xong từ này trong Sổ tay","笔记里的这个词已经复习完了"))+'</strong>'+
+  const detail=shown?'<div id="quiz-feedback" class="feedback '+(ok?'good':'bad')+'">'+bookPin(MoonBook.key(id),readDesk().keys.has(MoonBook.key(id)))+'<strong>'+(ok?ui("Đúng rồi! +10 EXP · 5 ngọc · 1 món ăn","答对了！+10 EXP · 5 颗宝石 · 1 份食物"):state.missed.includes(id)?(grammar?ui("Đã thêm mẫu câu vào Cần ôn","句型已加入待复习列表"):ui("Đã thêm từ vào Cần ôn","已加入待复习列表")):ui("Bạn đã ôn xong từ này trong Sổ tay","笔记里的这个词已经复习完了"))+'</strong>'+
     '<p>'+han(w.h)+' · '+w.p+' · '+w.v+'</p><p>'+(grammar?w.why:w.note)+'</p></div>'+
     foot(cmd('next',quickRun?ui("Về Sổ tay","返回笔记"):r.at===r.ids.length-1?ui("Xem kết quả","查看结果"):ui("Câu tiếp ","下一题")+icon('next'),'primary','aria-describedby="quiz-feedback"')):'';
   openPage('question',label,'HSK '+w.l+' · '+(r.review?ui("Ôn Sổ tay","复习笔记"):r.intro?ui("Khởi động","热身"):r.lesson!=null?ui('Ngữ pháp · Bài '+(r.lesson+1),'语法 · 第 '+(r.lesson+1)+' 课'):challenges()[r.mode]),
@@ -2821,7 +2927,7 @@ function flip(i,el){
   }else{
     r.combo=0;remember(r.ids[other>>1]);remember(id);sound.play('wrong');
     const target=word(r.ids[(n%2?other:n)>>1]);
-    showCombo(target.h+' · '+target.p+' · '+target.v+ui("　Đã lưu vào Sổ tay.","　已加入复习笔记。"));
+    showCombo(target.h+' · '+target.p+' · '+target.v+ui("　Đã thêm vào Cần ôn.","　已加入待复习列表。"));
   }
   // Commit the win on the last tap. Only the result sheet waits for the flip.
   if(r.score===4){finish(true);return}
@@ -2831,7 +2937,7 @@ function flip(i,el){
     if(!match)for(const [b,k] of [[one,j],[el,i]]){
       b.classList.remove('up');b.setAttribute('aria-label',tileCover(k,r.order[k]));
     }
-    showCombo();
+    if(translateAfterFlip)redrawSheet();else showCombo();
   },match?480:1400);
 }
 function finish(waitForFlip=false){
@@ -2848,15 +2954,17 @@ function finish(waitForFlip=false){
     },480);
   }else showResult(r,unlockedNow);
 }
-function showResult(r,unlockedNow){
-  sound.play('win');
+let lastResult;
+function showResult(r,unlockedNow,repaint=false){
+  lastResult={r,unlockedNow};
+  if(!repaint)sound.play('win');
   const title=r.intro&&!r.score?ui("Mình thử lại nhé!","再试一次吧！"):unlockedNow?ui("Đã mở khóa!","解锁成功！"):r.mode===2?ui("Đã ghép đủ 4 cặp!","4 组全部配对成功！"):r.score===r.ids.length?ui("Trọn một vầng trăng!","满分！月亮圆啦！"):ui("Thêm một bước nhỏ","又进步了一点！");
   const score=r.mode===2?r.turn+ui(" lượt ghép"," 次配对"):ui(r.score+' / '+r.ids.length+' câu đúng','答对 '+r.score+' / '+r.ids.length+' 题');
   const recap=r.intro&&!r.score?'<div class="recap">'+r.ids.map(id=>{
     const w=word(id);
     return '<div>'+han(w.h)+'<em>'+w.p+'</em><strong>'+w.v+'</strong></div>';
   }).join('')+'</div>':'';
-  const more=unlockedNow?cmd('study',ui("Chọn cấp HSK","选择 HSK 级别"),'soft'):!state.unlocked?cmd('start',ui("Thử lại","再试一次"),'soft','data-n="'+r.mode+'"'):state.missed.length?cmd('review',ui("Ôn từ đã lưu","复习错词"),'soft'):cmd('study',ui("Học tiếp","继续学习"),'soft');
+  const more=unlockedNow?cmd('study',ui("Chọn cấp HSK","选择 HSK 级别"),'soft'):!state.unlocked?cmd('start',ui("Thử lại","再试一次"),'soft','data-n="'+r.mode+'"'):state.missed.length?cmd('review',ui("Ôn lỗi sai","复习错词"),'soft'):cmd('study',ui("Học tiếp","继续学习"),'soft');
   const leveled=pendingLevel===r.pet+1&&level({xp:state.pets[r.pet].xp-r.gain})<level(state.pets[r.pet]);
   const bonus=leveled?'<p class="unlocked">'+petName(r.pet)+ui(' đã lên cấp '+level(state.pets[r.pet]),' 升至 '+level(state.pets[r.pet])+' 级')+' · '+phases()[level(state.pets[r.pet])-1]+'</p>':'';
   openPage('result',title,ui("Kết quả · ","成绩 ·")+(r.review?ui("Ôn Sổ tay","复习笔记"):challenges()[r.mode]),
@@ -2871,6 +2979,48 @@ function studyAction(k,n,b){
   if(routes[k])routes[k]();
 }
 
+// A language change can arrive from a different tab, even during a quiz.
+// Repaint from the active state, without re-running a purchase or reward.
+function redrawSheet(){
+  const top=content.scrollTop,active=document.activeElement;
+  const controls=()=>$$('#content button,#content textarea,#content a');
+  const focus=controls().indexOf(active);
+  const render={
+    pets:selectPet,health,streak,feed:()=>inventory(false),shop:()=>inventory(true),
+    study,notes,question,preview:showPreview,
+    saved:()=>{savedTop=top;savedCards(true)},
+    result:()=>showResult(lastResult.r,lastResult.unlockedNow,true),
+    replace:()=>{
+      const choice=$('#content [data-do^="switch"]');
+      if(choice&&state.run)start(+choice.dataset.n,choice.dataset.do==='switch-review');
+    },
+    backup:()=>{
+      const field=$('#code');
+      if(field.readOnly)return backup();
+      backup('import');
+      const draft=$('#code');
+      draft.value=field.value;
+      draft.setSelectionRange(field.selectionStart,field.selectionEnd);
+      if(field.hasAttribute('aria-invalid'))preview();
+    },
+    match:()=>{
+      // During the last animation the result is already committed.
+      if(!state.run)return;
+      if(locked){translateAfterFlip=true;return}
+      const tile=firstTile,r=state.run;
+      memory();
+      if(tile===null)return;
+      firstTile=tile;
+      const el=$('.flip[data-n="'+tile+'"]'),n=r.order[tile],w=matchWord(r,r.ids[n>>1]);
+      el.classList.add('up');el.setAttribute('aria-label',tileFace(w,n));
+      showCombo(n%2?w.v:w.h+' · '+w.p);
+    }
+  };
+  render[current]?.();
+  if(focus>=0)controls()[focus]?.focus({preventScroll:true});
+  if(current!=='question'||!$('#quiz-feedback'))content.scrollTop=top;
+  fitDrawer();
+}
 
 // Main controls and lifecycle
 let lastPet=-Infinity;
@@ -2951,7 +3101,13 @@ launch().then(()=>{
   openNotebookLink();
   requestAnimationFrame(()=>window.dispatchEvent(new Event('moon-ready')));
 }).catch(()=>{
-  $('#loading span').textContent=ui("Chưa tải được tranh. Hãy thử mở lại trò chơi.","插图加载失败，请重新打开游戏。");
+  const label=$('#loading span');
+  label.textContent=ui("Chưa tải được tranh sân trăng.","庭院插图加载失败。");
+  const retry=document.createElement('button');
+  retry.className='primary';
+  retry.textContent=ui("Tải lại trò chơi","重新加载游戏");
+  retry.onclick=()=>location.reload();
+  label.after(retry);
 });
 // Return true when a different tab has superseded the action on screen.
 function sync(){
@@ -2969,10 +3125,9 @@ function sync(){
   try{next=validate(JSON.parse(incoming))}
   catch{memoryOnly(true);return false}
   const typing=panel.open&&current==='backup'&&!$('#code').readOnly;
-  const keep=typing||panel.open&&current==='consult';
   state=next;previous=incoming;pendingLevel=false;imported=null;
   resetFlip();quickRun=null;stroke=null;feedReady=0;
-  if(!keep)hidePanel();
+  if(!typing)hidePanel();
   $('#saveTip').hidden=true;
   clearTimeout(talkTimer);$('#bubble').replaceChildren();
   scene.animate('switch');updateHUD();offerSave();
@@ -2986,6 +3141,7 @@ window.addEventListener('pageshow',e=>{if(e.persisted)refreshProgress()});
 setInterval(refreshProgress,60000);
 
 })();
+});
 </script>
 
 <!--
