@@ -1,9 +1,19 @@
 'use strict';
 // Increment on release. Only retire DuongYuyan's previous versions after a full install.
-const CACHE_NAME = 'duongyuyan-v4.4';
+const CACHE_NAME = 'duongyuyan-v4.5';
 const CORE = [
   './index.html',
   './nguyet-thu-hsk.html',
+  './moon-study.js?v=ffa3e2e286',
+  './nt-dawn-1e27bf8938.webp',
+  './nt-dawnp-e2b4c1b76a.webp',
+  './nt-extras-0631cc46f6.webp',
+  './nt-han-cc1b9ed77b.woff2',
+  './nt-inter-ext-94a98d06ad.woff2',
+  './nt-items-ada70be645.webp',
+  './nt-night-813613282c.webp',
+  './nt-nightp-c272ef76c1.webp',
+  './nt-props-e50f47d618.webp',
   './nguyet-thu.webp?v=d13ce2d3f4',
   './manifest.json',
   './icons/icon-192.png',
@@ -124,10 +134,29 @@ const files = new Map([...core, ...media].map(url => [url.pathname, url]));
 const optional = new Set(media.map(url => url.href));
 const jobs = new Map();
 
+// Limit background transfers on mobile. A new worker activates only after
+// every file has been cached. Content-addressed URLs can reuse a warm HTTP cache.
+async function fillCore(cache, urls) {
+  const pending = urls.slice();
+  async function saveNext() {
+    while (pending.length) {
+      const url = pending.shift();
+      const immutable = url.searchParams.has('v') || /-[a-f0-9]{10}\./.test(url.pathname);
+      try {
+        await cache.add(new Request(url, {cache:immutable ? 'force-cache' : 'no-cache', priority:'low'}));
+      } catch (error) {
+        if (!immutable) throw error;
+        // A cached error during deployment must not poison the next install.
+        await cache.add(new Request(url, {cache:'reload', priority:'low'}));
+      }
+    }
+  }
+  await Promise.all(Array.from({length:Math.min(4,urls.length)}, saveNext));
+}
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    await cache.addAll(CORE.map(path => new Request(urlFor(path), {cache:'no-cache'})));
+    await fillCore(cache,CORE.map(urlFor));
     await cache.put(home, await cache.match(start));
     await self.skipWaiting();
   })());
@@ -158,7 +187,7 @@ async function repairCore() {
   const cache = await caches.open(CACHE_NAME);
   const saved = await entries(CACHE_NAME);
   const missing = CORE.map(urlFor).filter(url => !saved.has(url.href));
-  if (missing.length) await cache.addAll(missing.map(url => new Request(url, {cache:'no-cache'})));
+  if (missing.length) await fillCore(cache,missing);
   if (!saved.has(home.href)) await cache.put(home, await cache.match(start));
 }
 let repair;
